@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
 import { GripVertical, PanelRight, PanelRightOpen } from "lucide-react";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { usePanelStore } from "@/lib/panel/store";
 import { useSigdata, type SigdataSection } from "@/lib/sigdata-store";
 import { SectionPlaceholder } from "./section-placeholder";
 import { SigdataSidebar } from "./sidebar";
@@ -66,10 +68,31 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
     panelCollapsed,
     panelMobileOpen,
     togglePanelCollapsed,
+    setPanelCollapsed,
     setPanelMobileOpen,
     hydrate,
   } = useSigdata();
   const wide = useIsWide();
+  const notebookId = useSearchParams().get("notebook");
+  const savedCount = usePanelStore((state) => (notebookId ? (state.widgetsByNotebook[notebookId]?.length ?? 0) : 0));
+  const panelLoaded = usePanelStore((state) => (notebookId ? Boolean(state.loaded[notebookId]) : false));
+  const loadPanel = usePanelStore((state) => state.load);
+  const previousCount = useRef<number | null>(null);
+
+  // carrega as visualizações salvas mesmo com o Estúdio recolhido (contador do botão)
+  useEffect(() => {
+    if (notebookId) void loadPanel(notebookId);
+  }, [loadPanel, notebookId]);
+
+  // o Estúdio começa recolhido; abre sozinho quando a primeira visualização é salva
+  useEffect(() => {
+    if (!panelLoaded) {
+      previousCount.current = null;
+      return;
+    }
+    if (previousCount.current === 0 && savedCount > 0) setPanelCollapsed(false);
+    previousCount.current = savedCount;
+  }, [panelLoaded, savedCount, setPanelCollapsed]);
 
   useEffect(() => {
     hydrate();
@@ -126,6 +149,9 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
           >
             <PanelRight className="size-4" aria-hidden />
             Estúdio
+            {savedCount > 0 ? (
+              <span className="rounded-full bg-primary/15 px-1.5 text-[10px] font-semibold text-primary">{savedCount}</span>
+            ) : null}
           </Button>
           <ThemeToggle />
           <UserMenu />

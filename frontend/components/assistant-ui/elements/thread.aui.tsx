@@ -291,7 +291,7 @@ const ThreadMessage: FC = () => {
   );
   if (!MessageAppendix) return content;
   return (
-    <div className="flex flex-col gap-y-3">
+    <div className="flex flex-col gap-y-3 [&>:empty]:hidden">
       {content}
       <MessageAppendix messageId={id} />
     </div>
@@ -473,7 +473,7 @@ const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
   return (
     <ComposerPrimitive.Root className="aui-composer-root relative flex w-full flex-col">
       <ComposerPrimitive.AttachmentDropzone render={<div data-slot="aui_composer-shell" className="border-border focus-within:border-primary/50 data-[dragging=true]:border-ring flex w-full cursor-text flex-col gap-2 rounded-(--composer-radius) border bg-(--composer-bg) p-(--composer-padding) transition-[border-color] data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))]" />}><ComposerAttachments /><ComposerPrimitive.Input
-                      placeholder="Pergunte ao agente sobre o dataset…"
+                      placeholder="Faça uma pergunta sobre os dados…"
                       className="aui-composer-input caret-primary placeholder:text-muted-foreground/60 max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-base leading-6 outline-none"
                       rows={1}
                       autoFocus={autoFocus}
@@ -554,23 +554,18 @@ const AssistantMessage: FC = () => {
   } = useContext(ThreadComponentsContext);
   const groupBy = TaskGroupComponent ? taskAwareGroupBy : messageGroupBy;
 
-  const ACTION_BAR_PT = "pt-1.5";
-  // Keep the action bar inside the contained root's paint box, then cancel its reserved space in flow.
-  const ACTION_BAR_HEIGHT = `min-h-7.5 ${ACTION_BAR_PT}`;
+  const ACTION_BAR_HEIGHT = "min-h-7.5 pt-1.5";
 
   return (
     <MessagePrimitive.Root
       data-slot="aui_assistant-message-root"
       data-role="assistant"
-      className="fade-in slide-in-from-bottom-1 animate-in relative -mb-7.5 grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-2 pb-7.5 duration-150 [contain-intrinsic-size:auto_200px] [content-visibility:auto]"
+      className="fade-in slide-in-from-bottom-1 animate-in relative -mt-4 [contain-intrinsic-size:auto_200px] [content-visibility:auto]"
     >
-      {/* calha: liga a saída à pergunta (célula de IA) logo acima */}
-      <div className="row-span-2 flex justify-center pb-2" aria-hidden>
-        <span className="w-px bg-gradient-to-b from-primary/30 to-border/40" />
-      </div>
+      {/* corpo do cartão de análise: continua a pergunta logo acima */}
       <div
         data-slot="aui_assistant-message-content"
-        className="text-foreground min-w-0 px-1 pt-1 leading-relaxed wrap-break-word"
+        className="text-foreground min-w-0 rounded-b-xl border border-t-0 border-border bg-card/50 px-4 pt-3 pb-1 leading-relaxed wrap-break-word"
       >
         <MessagePrimitive.GroupedParts groupBy={groupBy}>
           {({ part, children }) => {
@@ -649,14 +644,13 @@ const AssistantMessage: FC = () => {
           }}
         </MessagePrimitive.GroupedParts>
         <MessageError />
-      </div>
-
-      <div
-        data-slot="aui_assistant-message-footer"
-        className={cn("col-start-2 flex items-center", ACTION_BAR_HEIGHT)}
-      >
-        <BranchPicker />
-        <AssistantActionBar />
+        <div
+          data-slot="aui_assistant-message-footer"
+          className={cn("flex items-center", ACTION_BAR_HEIGHT)}
+        >
+          <BranchPicker />
+          <AssistantActionBar />
+        </div>
       </div>
     </MessagePrimitive.Root>
   );
@@ -667,7 +661,7 @@ const AssistantActionBar: FC = () => {
     <ActionBarPrimitive.Root
       hideWhenRunning
       autohide="not-last"
-      className="aui-assistant-action-bar-root text-muted-foreground animate-in fade-in col-start-3 row-start-2 -ms-1 flex gap-1 duration-200"
+      className="aui-assistant-action-bar-root text-muted-foreground animate-in fade-in -ms-1 flex gap-1 duration-200"
     >
       <ActionBarPrimitive.Copy render={<TooltipIconButton tooltip="Copiar" />}><AuiIf condition={(s) => s.message.isCopied}>
                       <CheckIcon className="animate-in zoom-in-50 fade-in duration-200 ease-out" />
@@ -726,33 +720,30 @@ const UserMessage: FC = () => {
   return (
     <MessagePrimitive.Root
       data-slot="aui_user-message-root"
-      className="fade-in slide-in-from-bottom-1 animate-in grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-2 gap-y-1 duration-150 [contain-intrinsic-size:auto_120px] [content-visibility:auto]"
+      className="fade-in slide-in-from-bottom-1 animate-in flex flex-col gap-y-1 duration-150 [contain-intrinsic-size:auto_120px] [content-visibility:auto]"
       data-role="user"
     >
-      {/* célula de IA: a pergunta ao agente */}
-      <div className="flex justify-center pt-2.5">
-        <span className="grid size-7 place-items-center rounded-full bg-primary/15 text-primary ring-1 ring-primary/25">
+      {/* cabeçalho do cartão de análise: a pergunta */}
+      <div className="group/prompt relative flex min-w-0 items-start gap-3 rounded-t-xl border border-border bg-card px-4 py-3">
+        <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary/15 text-primary ring-1 ring-primary/25">
           <SparklesIcon className="size-3.5" aria-hidden />
         </span>
-      </div>
-      <div className="group/prompt relative min-w-0 rounded-xl border border-primary/20 bg-primary/[0.04] px-4 py-2.5">
-        <div className="mb-0.5 flex h-5 items-center gap-2">
-          <span className="text-[10px] font-semibold tracking-wider text-primary/80 uppercase">Agente</span>
-          <div className="ms-auto opacity-0 transition-opacity group-focus-within/prompt:opacity-100 group-hover/prompt:opacity-100">
-            <UserActionBar />
+        <div className="min-w-0 flex-1">
+          <UserMessageAttachments />
+          <div className="aui-user-message-content text-[15px] leading-relaxed font-medium text-foreground wrap-break-word">
+            <MessagePrimitive.Parts
+              components={{ File: UserFilePart, Image: UserImagePart }}
+            />
           </div>
         </div>
-        <UserMessageAttachments />
-        <div className="aui-user-message-content text-[15px] leading-relaxed font-medium text-foreground wrap-break-word">
-          <MessagePrimitive.Parts
-            components={{ File: UserFilePart, Image: UserImagePart }}
-          />
+        <div className="opacity-0 transition-opacity group-focus-within/prompt:opacity-100 group-hover/prompt:opacity-100">
+          <UserActionBar />
         </div>
       </div>
 
       <BranchPicker
         data-slot="aui_user-branch-picker"
-        className="col-start-2 -me-1 justify-end"
+        className="-me-1 justify-end"
       />
     </MessagePrimitive.Root>
   );

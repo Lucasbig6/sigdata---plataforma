@@ -74,7 +74,7 @@ type SigdataStore = {
 export const useSigdata = create<SigdataStore>((set, get) => ({
   section: "conversa",
   panelWidth: PANEL_WIDTH_DEFAULT,
-  panelCollapsed: false,
+  panelCollapsed: true,
   panelMobileOpen: false,
   panelView: "todos",
   demoStatus: "idle",
@@ -95,7 +95,8 @@ export const useSigdata = create<SigdataStore>((set, get) => ({
       hydrated: true,
       section: safeSection(persisted.section),
       panelWidth: clampPanelWidth(persisted.panelWidth ?? PANEL_WIDTH_DEFAULT),
-      panelCollapsed: persisted.panelCollapsed ?? false,
+      // o Estúdio começa recolhido: abre sozinho quando a primeira visualização é salva
+      panelCollapsed: persisted.panelCollapsed ?? true,
     });
   },
 

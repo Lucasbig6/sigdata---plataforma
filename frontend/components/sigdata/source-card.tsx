@@ -83,7 +83,12 @@ const Sample = ({ sourceId, table }: { sourceId: string; table: string }) => {
 const TableBlock = ({ source, tableName }: { source: DataSource; tableName: string }) => {
   const table = source.tables.find((entry) => entry.name === tableName);
   const [showSample, setShowSample] = useState(false);
+  const [showColumns, setShowColumns] = useState(false);
+  const [filter, setFilter] = useState("");
   if (!table) return null;
+
+  const term = filter.trim().toLowerCase();
+  const columns = term ? table.columns.filter((column) => column.name.toLowerCase().includes(term)) : table.columns;
 
   return (
     <div className="space-y-1.5">
@@ -105,18 +110,41 @@ const TableBlock = ({ source, tableName }: { source: DataSource; tableName: stri
           {showSample ? "Ocultar amostra" : "Ver amostra"}
         </button>
       </div>
-      <ul className="flex flex-wrap gap-1">
-        {table.columns.map((column) => (
-          <li
-            key={column.name}
-            title={`${column.name} (${column.dbType})`}
-            className="inline-flex max-w-full items-center gap-1 rounded-md border border-border bg-background px-1.5 py-0.5 text-[11px] text-foreground"
-          >
-            <span className="shrink-0 text-[9px] font-semibold text-muted-foreground">{KIND_LABEL[column.kind]}</span>
-            <span className="truncate">{column.name}</span>
-          </li>
-        ))}
-      </ul>
+      <button
+        type="button"
+        onClick={() => setShowColumns((value) => !value)}
+        aria-expanded={showColumns}
+        className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+      >
+        <ChevronDown className={cn("size-3 transition-transform", showColumns && "rotate-180")} aria-hidden />
+        {showColumns ? "Ocultar colunas" : `Ver as ${table.columns.length} colunas`}
+      </button>
+      {showColumns ? (
+        <>
+          {table.columns.length > 12 ? (
+            <input
+              value={filter}
+              onChange={(event) => setFilter(event.target.value)}
+              placeholder="Buscar coluna…"
+              aria-label="Buscar coluna"
+              className="h-7 w-full rounded-md border border-border bg-background px-2 text-[11px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            />
+          ) : null}
+          <ul className="flex max-h-48 flex-wrap gap-1 overflow-y-auto">
+            {columns.map((column) => (
+              <li
+                key={column.name}
+                title={`${column.name} (${column.dbType})`}
+                className="inline-flex max-w-full items-center gap-1 rounded-md border border-border bg-background px-1.5 py-0.5 text-[11px] text-foreground"
+              >
+                <span className="shrink-0 text-[9px] font-semibold text-muted-foreground">{KIND_LABEL[column.kind]}</span>
+                <span className="truncate">{column.name}</span>
+              </li>
+            ))}
+            {columns.length === 0 ? <li className="text-[11px] text-muted-foreground">Nenhuma coluna encontrada.</li> : null}
+          </ul>
+        </>
+      ) : null}
       {showSample ? <Sample sourceId={source.id} table={table.name} /> : null}
     </div>
   );
@@ -124,7 +152,7 @@ const TableBlock = ({ source, tableName }: { source: DataSource; tableName: stri
 
 /** Fonte ativa do projeto: o que existe nela, para o usuário saber o que perguntar. */
 export const SourceCard = ({ source }: { source: DataSource | null }) => {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const canManageSources = useCan("analista");
 
   if (!source) {

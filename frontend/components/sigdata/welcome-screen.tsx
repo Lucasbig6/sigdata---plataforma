@@ -123,12 +123,12 @@ export const WelcomeScreen = () => {
 
       <div className={cn("max-w-2xl flex-col gap-3", hasBlocks ? "hidden" : "flex")}>
         <h1 className="text-3xl font-medium tracking-tight text-balance text-foreground sm:text-4xl">
-          Um notebook para analisar seus dados.
+          O que você quer saber?
         </h1>
         <p className="text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
           {source
-            ? "Pergunte ao agente ou monte blocos de SQL, filtros e gráficos: a mesma página vira notebook e dashboard."
-            : "Escolha um dataset e combine o agente de IA com blocos de SQL, filtros e gráficos."}
+            ? "Pergunte em português. Cada resposta vira um cartão com o gráfico, a explicação e a consulta de origem."
+            : "Escolha um dataset para começar a perguntar."}
         </p>
       </div>
 
@@ -147,22 +147,6 @@ export const WelcomeScreen = () => {
       {source && !hasBlocks && prompts.length > 0 ? <SuggestedPrompts prompts={prompts} /> : null}
       {!source ? <PickSource notebookId={notebookId} /> : null}
 
-      {source && !hasBlocks ? (
-        <ul className="grid w-full max-w-xl gap-2 text-start text-xs text-muted-foreground sm:grid-cols-3">
-          <li className="rounded-lg border border-border/70 px-3 py-2">
-            <span className="mb-0.5 block font-medium text-foreground">✦ Agente</span>
-            Pergunte em português; ele consulta e explica.
-          </li>
-          <li className="rounded-lg border border-border/70 px-3 py-2">
-            <span className="mb-0.5 block font-medium text-foreground">+ Bloco</span>
-            SQL, filtros, gráficos e texto. Ctrl+Enter executa.
-          </li>
-          <li className="rounded-lg border border-border/70 px-3 py-2">
-            <span className="mb-0.5 block font-medium text-foreground">Dashboard</span>
-            Mostre blocos no dashboard da página e use os filtros.
-          </li>
-        </ul>
-      ) : null}
     </div>
   );
 };
