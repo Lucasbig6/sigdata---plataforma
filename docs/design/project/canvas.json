@@ -1,0 +1,47 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Direcao.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1180, "title": "0 · Direção do produto", "expand": "fill" },
+    "Inicio.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 900, "title": "1 · Início (projetos)", "expand": "fill" },
+    "PerguntarVazio.dc.html": { "x": 0, "y": 1300, "w": 1440, "h": 960, "title": "2 · Perguntar (vazio)", "expand": "fill" },
+    "PerguntarResposta.dc.html": { "x": 1520, "y": 1300, "w": 1440, "h": 960, "title": "3 · Perguntar (cartão de análise)", "expand": "fill" },
+    "Construtor.dc.html": { "x": 0, "y": 2380, "w": 1440, "h": 960, "title": "4 · Refinar (gaveta)", "expand": "fill" },
+    "Main.dc.html": { "x": 1520, "y": 2380, "w": 1440, "h": 960, "title": "5 · Relatório", "expand": "fill" },
+    "Modelo.dc.html": { "x": 0, "y": 3460, "w": 1440, "h": 960, "title": "6 · Dados: modelo e medidas (analista)", "expand": "fill" },
+    "Fluxo.dc.html": { "x": 1520, "y": 3460, "w": 1440, "h": 960, "title": "7 · Dados: linhagem (analista)", "expand": "fill" }
+  },
+  "createdOnFiles": { "at": "2026-12-01T17:59:10.657Z", "v": 1 },
+  "designSystems": [],
+  "launch": { "view": "canvas" },
+  "noteOrder": ["titulo", "premissa"],
+  "notes": {
+    "premissa": {
+      "fill": "blue",
+      "text": "Nova direção: a pergunta é a porta de entrada e a resposta é um cartão com origem à vista. BI (campos, medidas, relatório) e fluxo ficam por baixo, para refinar e para o analista. Valores nos gráficos são ilustrativos.",
+      "w": 420,
+      "x": -520,
+      "y": 0
+    },
+    "titulo": {
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "SIGDATA: conversar com dados, com a confiança de um BI",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Direcao.dc.html",
+    "Inicio.dc.html",
+    "PerguntarVazio.dc.html",
+    "PerguntarResposta.dc.html",
+    "Construtor.dc.html",
+    "Main.dc.html",
+    "Modelo.dc.html",
+    "Fluxo.dc.html"
+  ],
+  "pages": [],
+  "title": "SIGDATA — conversar com dados"
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fluxo da análise</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.app{min-height:960px;display:flex;flex-direction:column;background:#F4F7FA;color:#14202E;font-family:Inter,system-ui,sans-serif;font-size:13px}
+.top{min-height:56px;background:#fff;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;gap:20px;padding:0 20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px}.logo b{color:#17806F}
+.proj{color:#5B6B7C;font-weight:500}
+.tabs{display:flex;gap:4px}
+.tab{padding:8px 14px;border-radius:8px;color:#5B6B7C;font-weight:600;text-decoration:none}
+.tab.on{background:#E3EEF7;color:#0E3A5F}
+.role{font-size:10px;font-weight:700;color:#5B6B7C;border:1px solid #CBD5E1;border-radius:999px;padding:1px 6px;margin-left:4px}
+.subnav{display:flex;gap:4px;padding:0 20px;background:#fff;border-bottom:1px solid #E2E8F0}
+.st0{padding:10px 14px;color:#5B6B7C;font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
+.st0.on{color:#0E3A5F;border-bottom-color:#0E3A5F}
+.btn{height:34px;padding:0 14px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#14202E;font:600 13px Inter,system-ui,sans-serif}
+.btn.pri{background:#0E3A5F;border-color:#0E3A5F;color:#fff}
+.main{display:flex;flex:1;flex-wrap:wrap}
+.pane{width:220px;background:#fff;border-right:1px solid #E2E8F0;padding:14px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
+.ph{font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#5B6B7C}
+.vs{color:#5B6B7C;font-size:12px}
+.step{border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;font-weight:600;cursor:grab;background:#fff}
+.step small{display:block;font-weight:400;color:#5B6B7C}
+.stage{flex:1 1 640px;min-width:0;position:relative;overflow:auto;background:#F4F7FA;background-image:radial-gradient(#CBD5E1 1px,transparent 1px);background-size:20px 20px;min-height:620px}
+.node{position:absolute;width:220px;height:84px;box-sizing:border-box;background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.node .k{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#5B6B7C}
+.node b{font-size:13px}
+.node .d{font-size:12px;color:#5B6B7C}
+.node.src{border-top:4px solid #0E3A5F}
+.node.tr{border-top:4px solid #17806F}
+.node.vi{border-top:4px solid #D9792B}
+.node.in{border-top:4px solid #7FB2E5}
+.node.sel{outline:2px solid #17806F;outline-offset:2px}
+.h{position:absolute;height:2px;background:#8AA0B5}
+.v{position:absolute;width:2px;background:#8AA0B5}
+.insp{width:340px;background:#fff;border-left:1px solid #E2E8F0;padding:18px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11px;font-weight:700;color:#5B6B7C;text-transform:uppercase;letter-spacing:.4px}
+.sel2{height:32px;border:1px solid #CBD5E1;border-radius:6px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;background:#fff}
+.out{border:1px solid #E2E8F0;border-radius:10px;overflow:hidden}
+.out .r{display:grid;grid-template-columns:1.4fr 1fr;padding:6px 10px;border-top:1px solid #EEF2F6}
+.out .r.hd{background:#F1F5F9;font-weight:700;color:#5B6B7C;border-top:0;font-size:12px}
+.sql{background:#0F1F2E;color:#D6E4F0;border-radius:10px;padding:12px 14px;font:12px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:0}
+.sql .k2{color:#7FD1C0}
+.ia{font-size:10px;font-weight:700;letter-spacing:.4px;color:#0E3A5F;background:#E3EEF7;border-radius:999px;padding:2px 7px}
+.sugg{border:1px dashed #9FB6CC;border-radius:10px;padding:10px;background:#F8FBFE;display:flex;flex-direction:column;gap:6px}
+.steps{display:flex;gap:8px;align-items:center;padding:10px 20px;background:#fff;border-bottom:1px solid #E2E8F0;font-size:12px;color:#5B6B7C;flex-wrap:wrap}
+.steps .s{display:flex;gap:6px;align-items:center;font-weight:600}
+.steps .n{width:20px;height:20px;border-radius:50%;border:1px solid #CBD5E1;display:grid;place-items:center;font-size:11px;background:#fff}
+.steps .s.done .n{background:#17806F;border-color:#17806F;color:#fff}
+.steps .s.on{color:#0E3A5F}.steps .s.on .n{background:#0E3A5F;border-color:#0E3A5F;color:#fff}
+.steps .ar{color:#8AA0B5}
+.tab.sec{margin-left:16px;border:1px dashed #CBD5E1;font-weight:500}
+</style>
+</helmet>
+<div class="app">
+  <header class="top">
+    <span class="logo">SIG<b>DATA</b></span>
+    <span class="proj">Vigilância de dengue · Piauí</span>
+    <nav class="tabs" aria-label="Áreas do projeto">
+      <a class="tab" href="PerguntarResposta.dc.html">Perguntar</a>
+      <a class="tab" href="Main.dc.html">Relatório</a>
+      <a class="tab on sec" href="Modelo.dc.html">Dados<span class="role">analista</span></a>
+    </nav>
+    <span style="margin-left:auto;display:flex;gap:8px">
+      <button class="btn" type="button">Executar tudo</button>
+      <button class="btn pri" type="button">Salvar fluxo</button>
+    </span>
+  </header>
+  <nav class="subnav" aria-label="Dados">
+    <span class="st0">Fontes</span>
+    <a class="st0" href="Modelo.dc.html">Modelo e medidas</a>
+    <a class="st0 on" href="Fluxo.dc.html">Linhagem</a>
+  </nav>
+
+  <div class="main">
+    <aside class="pane" aria-label="Passos disponíveis">
+      <span class="ph">Adicionar passo</span>
+      <div class="step">Filtrar<small>Manter só algumas linhas</small></div>
+      <div class="step">Agrupar<small>Contar, somar, média</small></div>
+      <div class="step">Calcular<small>Nova coluna ou medida</small></div>
+      <div class="step">Juntar<small>Cruzar com outra tabela</small></div>
+      <div class="step">Ordenar<small>E limitar o resultado</small></div>
+      <div class="step">Visual<small>Gráfico, tabela ou cartão</small></div>
+      <span class="vs">Cada passo é um nó. Arraste para o fluxo e ligue ao anterior.</span>
+    </aside>
+
+    <div class="stage" aria-label="Fluxo da análise" style="height: 903px">
+      <div class="node in" style="left:330px;top:10px"><span class="k">Entrada</span><b>Ano</b><span class="d">Filtro da página · 2024</span></div>
+
+      <div class="node src" style="left:40px;top:150px"><span class="k">Dataset</span><b>Dengue – SINAN</b><span class="d">100 linhas · 166 colunas</span></div>
+      <div class="node tr" style="left:330px;top:150px"><span class="k">Filtrar</span><b>dt_notificacao no Ano</b><span class="d">usa a entrada Ano</span></div>
+      <div class="node tr sel" style="left:620px;top:150px"><span class="k">Agrupar</span><b>Por município</b><span class="d">Total de casos · Top 5</span></div>
+      <div class="node vi" style="left:910px;top:150px"><span class="k">Visual</span><b>Casos por município</b><span class="d">Barras horizontais</span></div>
+
+      <div class="node tr" style="left:620px;top:330px"><span class="k">Agrupar</span><b>Por semana</b><span class="d">Total de casos</span></div>
+      <div class="node vi" style="left:910px;top:330px"><span class="k">Visual</span><b>Casos por semana</b><span class="d">Linha</span></div>
+
+      <div class="v" style="left:440px;top:94px;height:56px"></div>
+      <div class="h" style="left:260px;top:192px;width:70px"></div>
+      <div class="h" style="left:550px;top:192px;width:70px"></div>
+      <div class="h" style="left:840px;top:192px;width:70px"></div>
+      <div class="v" style="left:440px;top:234px;height:138px"></div>
+      <div class="h" style="left:440px;top:372px;width:180px"></div>
+      <div class="h" style="left:840px;top:372px;width:70px"></div>
+    </div>
+
+    <aside class="insp" aria-label="Detalhes do passo">
+      <span class="ph">Passo selecionado</span>
+      <b style="font-size:16px">Agrupar por município</b>
+      <div class="field"><label>Agrupar por</label><div class="sel2"><span>co_municipio_notificacao</span><span aria-hidden="true">▾</span></div></div>
+      <div class="field"><label>Calcular</label><div class="sel2"><span>Total de casos</span><span aria-hidden="true">▾</span></div></div>
+      <div class="field"><label>Manter</label><div class="sel2"><span>Os 5 maiores</span><span aria-hidden="true">▾</span></div></div>
+
+      <span class="ph">Resultado deste passo</span>
+      <div class="out">
+        <div class="r hd"><span>municipio</span><span>total_de_casos</span></div>
+        <div class="r"><span>Teresina</span><span>41</span></div>
+        <div class="r"><span>Parnaíba</span><span>22</span></div>
+        <div class="r"><span>Picos</span><span>15</span></div>
+      </div>
+      <span class="vs">Dá para inspecionar a saída de cada nó. Valores ilustrativos.</span>
+
+      <span class="ph">Consulta deste passo</span>
+      <pre class="sql"><span class="k2">SELECT</span> co_municipio_notificacao,
+       <span class="k2">COUNT</span>(*) <span class="k2">AS</span> total_de_casos
+<span class="k2">FROM</span> filtrado
+<span class="k2">GROUP BY</span> 1 <span class="k2">ORDER BY</span> 2 <span class="k2">DESC</span> <span class="k2">LIMIT</span> 5</pre>
+
+      <div class="sugg">
+        <span style="font-weight:700">Próximo passo <span class="ia">IA OPCIONAL</span></span>
+        <span class="vs">Sugere o que ligar a este nó (por exemplo, comparar com o ano anterior). Você escolhe se adiciona.</span>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Direção do produto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.doc{width:1440px;min-height:1180px;box-sizing:border-box;padding:56px 64px;background:#F4F7FA;color:#14202E;font-family:Inter,system-ui,sans-serif;font-size:14px;display:flex;flex-direction:column;gap:36px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#17806F}
+h1{margin:0;font-size:40px;line-height:1.15;font-weight:800;color:#0E3A5F;max-width:900px}
+.lead{margin:0;max-width:820px;font-size:16px;line-height:1.55;color:#33475B}
+h2{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#5B6B7C}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pr{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.pr b{font-size:15px;color:#0E3A5F}
+.pr span{color:#33475B;line-height:1.5}
+.pr i{font-style:normal;font-weight:800;font-size:22px;color:#17806F}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.st{flex:1 1 180px;background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.st.a{border-top:4px solid #0E3A5F}
+.st.b{border-top:4px solid #17806F}
+.st.c{border-top:4px solid #D9792B}
+.st b{font-size:15px}
+.st span{color:#5B6B7C;font-size:13px;line-height:1.45}
+.ar{align-self:center;color:#8AA0B5;font-size:22px;font-weight:700}
+.tbl{display:grid;grid-template-columns:1.1fr 1.4fr 1.4fr;background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden}
+.tbl div{padding:12px 14px;border-top:1px solid #EEF2F6;line-height:1.45}
+.tbl .h{background:#E3EEF7;color:#0E3A5F;font-weight:700;border-top:0}
+.tbl .n{font-weight:700}
+.map{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.mp{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px;line-height:1.5}
+.mp small{display:block;color:#5B6B7C}
+.mp b{color:#0E3A5F}
+.note{color:#5B6B7C;font-size:12px}
+</style>
+</helmet>
+<div class="doc">
+  <header style="display:flex;flex-direction:column;gap:12px">
+    <span class="eyebrow">SIGDATA · direção do produto</span>
+    <h1>Conversar com os dados, com a confiança de um BI</h1>
+    <p class="lead">A pergunta é a porta de entrada. Cada resposta vira um cartão que mostra de onde veio, pode ser refinado sem escrever SQL, salva no relatório e compartilha com um link. O analista cuida do dado por baixo; o usuário só pergunta.</p>
+  </header>
+
+  <section>
+    <h2>Quatro princípios</h2>
+    <div class="cols">
+      <div class="pr"><i>1</i><b>A pergunta é a entrada</b><span>Ninguém precisa montar modelo, campo ou filtro antes de começar. Digitou, recebeu um cartão.</span></div>
+      <div class="pr"><i>2</i><b>Toda resposta mostra a origem</b><span>Dataset, data da carga, linhas lidas, consulta e o que foi ocultado da IA por conter dado pessoal.</span></div>
+      <div class="pr"><i>3</i><b>Resposta é um objeto, não uma mensagem</b><span>O cartão é editável: troca o tipo, os campos e os filtros. Dá para salvar, comparar e compartilhar.</span></div>
+      <div class="pr"><i>4</i><b>Quem sabe dados cuida dos dados</b><span>Fontes, relações e medidas ficam com o analista. Uma medida definida uma vez vale em toda pergunta.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Um sentido só: o caminho do usuário</h2>
+    <div class="flow">
+      <div class="st a"><b>1 · Perguntar</b><span>Em português, sobre um dataset do projeto.</span></div>
+      <span class="ar" aria-hidden="true">→</span>
+      <div class="st a"><b>2 · Cartão de análise</b><span>Resumo, gráfico e “como cheguei nisso”.</span></div>
+      <span class="ar" aria-hidden="true">→</span>
+      <div class="st b"><b>3 · Refinar</b><span>Construtor de visual: arrastar campos, trocar o tipo, filtrar.</span></div>
+      <span class="ar" aria-hidden="true">→</span>
+      <div class="st b"><b>4 · Salvar no relatório</b><span>Os cartões validados formam o painel do projeto.</span></div>
+      <span class="ar" aria-hidden="true">→</span>
+      <div class="st c"><b>5 · Compartilhar</b><span>Link público somente leitura, sempre com a origem dos números.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Regras para o fluxo não ficar indo e voltando</h2>
+    <div class="cols">
+      <div class="pr"><i>A</i><b>Um sentido só</b><span>Os 5 passos aparecem numa barra no topo de toda tela. Você sempre sabe onde está e qual é o próximo.</span></div>
+      <div class="pr"><i>B</i><b>Refinar é uma gaveta</b><span>Abre ao lado do cartão e fecha no mesmo lugar. Nunca leva para outra tela nem perde o contexto da pergunta.</span></div>
+      <div class="pr"><i>C</i><b>Uma ação principal por tela</b><span>Sempre o botão azul, no mesmo canto: Perguntar, Salvar no relatório, Aplicar e voltar, Compartilhar.</span></div>
+      <div class="pr"><i>D</i><b>Dados fica fora do caminho</b><span>Fontes, modelo e medidas são do analista: um espaço à parte, com borda tracejada no menu. Quem só pergunta nunca passa por lá.</span></div>
+    </div>
+    <span class="note" style="display:block;margin-top:10px">Depois de salvar, as saídas são só duas: ver o relatório ou fazer outra pergunta. Nenhuma tela termina num beco.</span>
+  </section>
+
+  <section>
+    <h2>Quem faz o quê</h2>
+    <div class="tbl">
+      <div class="h">Perfil</div><div class="h">Telas</div><div class="h">Pode</div>
+      <div class="n">Usuário</div><div>Início · Perguntar · Relatório</div><div>Perguntar, refinar cartões, salvar no relatório, compartilhar</div>
+      <div class="n">Analista</div><div>+ Dados (fontes, modelo, medidas, linhagem)</div><div>Conectar fontes, preparar datasets, relacionar tabelas, publicar medidas</div>
+      <div class="n">Administrador</div><div>+ Administração</div><div>Contas e perfis, auditoria de consultas e de envios à IA</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que muda no produto de hoje</h2>
+    <div class="map">
+      <div class="mp"><b>Notebook em blocos</b><small>hoje: tela principal</small>vira o modo avançado de um cartão (SQL, filtros, encadeamento) para o analista.</div>
+      <div class="mp"><b>Dashboards com canvas livre</b><small>hoje: editor separado</small>vira o Relatório: cartões salvos em grade, sem editor à parte.</div>
+      <div class="mp"><b>Chat com histórico</b><small>hoje: mensagens</small>vira lista de perguntas; cada resposta é um cartão que persiste.</div>
+      <div class="mp"><b>Fontes e datasets</b><small>hoje: área do analista</small>continua, junto com modelo e medidas em “Dados”.</div>
+      <div class="mp"><b>Fluxo em nós (React Flow)</b><small>novo</small>entra como “linhagem” em Dados: mostra de onde vem cada número, só leitura no início.</div>
+      <div class="mp"><b>Privacidade e auditoria</b><small>já existe no backend</small>passa a aparecer no cartão: colunas ocultadas da IA e data da carga.</div>
+    </div>
+  </section>
+  <span class="note">Telas seguintes: Início, Perguntar (vazio e com resposta), Refinar, Relatório e Dados. Valores nos gráficos são ilustrativos.</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

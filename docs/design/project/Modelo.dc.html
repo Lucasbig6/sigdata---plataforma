@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Modelo e medidas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.app{min-height:960px;display:flex;flex-direction:column;background:#F4F7FA;color:#14202E;font-family:Inter,system-ui,sans-serif;font-size:13px}
+.top{min-height:56px;background:#fff;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;gap:20px;padding:0 20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px}.logo b{color:#17806F}
+.proj{color:#5B6B7C;font-weight:500}
+.tabs{display:flex;gap:4px}
+.tab{padding:8px 14px;border-radius:8px;color:#5B6B7C;font-weight:600;text-decoration:none}
+.tab.on{background:#E3EEF7;color:#0E3A5F}
+.role{font-size:10px;font-weight:700;color:#5B6B7C;border:1px solid #CBD5E1;border-radius:999px;padding:1px 6px;margin-left:4px}
+.subnav{display:flex;gap:4px;padding:0 20px;background:#fff;border-bottom:1px solid #E2E8F0}
+.st0{padding:10px 14px;color:#5B6B7C;font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
+.st0.on{color:#0E3A5F;border-bottom-color:#0E3A5F}
+.btn{height:34px;padding:0 14px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#14202E;font:600 13px Inter,system-ui,sans-serif}
+.btn.pri{background:#0E3A5F;border-color:#0E3A5F;color:#fff}
+.main{display:flex;flex:1;flex-wrap:wrap}
+.center{flex:1 1 620px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
+.side{width:400px;background:#fff;border-left:1px solid #E2E8F0;padding:18px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.h{font-size:18px;font-weight:700;margin:0}
+.vs{color:#5B6B7C;font-size:12px}
+.ph{font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#5B6B7C}
+.diagram{display:flex;align-items:center;gap:0;flex-wrap:wrap;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:28px 20px}
+.tcard{width:230px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;overflow:hidden}
+.tcard .th{padding:8px 12px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.tcard.fact .th{background:#0E3A5F;color:#fff}
+.tcard.dim .th{background:#E3EEF7;color:#0E3A5F}
+.tcard .tr{padding:5px 12px;border-top:1px solid #EEF2F6;display:flex;justify-content:space-between;color:#14202E}
+.tcard .tr span:last-child{color:#5B6B7C;font-size:11px}
+.tcard .key{font-weight:700;color:#0E5C50}
+.link{flex:1 1 90px;min-width:90px;display:flex;align-items:center;justify-content:center;position:relative;height:40px}
+.link .ln{position:absolute;left:0;right:0;top:50%;height:2px;background:#17806F}
+.link .lb{position:relative;background:#fff;border:1px solid #17806F;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;color:#0E5C50}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.m.on{border-color:#17806F;background:#F0FAF7}
+.m b{font-size:13px}
+.build{display:flex;flex-direction:column;gap:6px}
+.step{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tok{height:28px;padding:0 10px;border-radius:6px;background:#E3EEF7;color:#0E3A5F;font-weight:600;display:inline-flex;align-items:center}
+.tok.f{background:#F0FAF7;color:#0E5C50}
+.tok.o{background:#F1F5F9;color:#14202E}
+.sql{background:#0F1F2E;color:#D6E4F0;border-radius:10px;padding:12px 14px;font:12px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:0}
+.sql .k{color:#7FD1C0}
+.ia{font-size:10px;font-weight:700;letter-spacing:.4px;color:#0E3A5F;background:#E3EEF7;border-radius:999px;padding:2px 7px}
+.sugg{border:1px dashed #9FB6CC;border-radius:10px;padding:10px;background:#F8FBFE;display:flex;flex-direction:column;gap:6px}
+.steps{display:flex;gap:8px;align-items:center;padding:10px 20px;background:#fff;border-bottom:1px solid #E2E8F0;font-size:12px;color:#5B6B7C;flex-wrap:wrap}
+.steps .s{display:flex;gap:6px;align-items:center;font-weight:600}
+.steps .n{width:20px;height:20px;border-radius:50%;border:1px solid #CBD5E1;display:grid;place-items:center;font-size:11px;background:#fff}
+.steps .s.done .n{background:#17806F;border-color:#17806F;color:#fff}
+.steps .s.on{color:#0E3A5F}.steps .s.on .n{background:#0E3A5F;border-color:#0E3A5F;color:#fff}
+.steps .ar{color:#8AA0B5}
+.tab.sec{margin-left:16px;border:1px dashed #CBD5E1;font-weight:500}
+</style>
+</helmet>
+<div class="app">
+  <header class="top">
+    <span class="logo">SIG<b>DATA</b></span>
+    <span class="proj">Vigilância de dengue · Piauí</span>
+    <nav class="tabs" aria-label="Áreas do projeto">
+      <a class="tab" href="PerguntarResposta.dc.html">Perguntar</a>
+      <a class="tab" href="Main.dc.html">Relatório</a>
+      <a class="tab on sec" href="Modelo.dc.html">Dados<span class="role">analista</span></a>
+    </nav>
+    <span style="margin-left:auto"><button class="btn pri" type="button">Salvar modelo</button></span>
+  </header>
+  <nav class="subnav" aria-label="Dados">
+    <span class="st0">Fontes</span>
+    <a class="st0 on" href="Modelo.dc.html">Modelo e medidas</a>
+    <a class="st0" href="Fluxo.dc.html">Linhagem</a>
+  </nav>
+
+  <div class="main">
+    <main class="center">
+      <div>
+        <h1 class="h">Modelo de dados</h1>
+        <span class="vs">Relacione datasets uma vez; todos os visuais do relatório passam a cruzar essas tabelas sem escrever JOIN. Tabelas de exemplo.</span>
+      </div>
+
+      <div class="diagram" role="group" aria-label="Relacionamentos entre tabelas">
+        <div class="tcard dim">
+          <div class="th"><span>municipios</span><span style="font-size:11px">dimensão</span></div>
+          <div class="tr"><span class="key">cod_municipio</span><span>Abc · chave</span></div>
+          <div class="tr"><span>nome</span><span>Abc</span></div>
+          <div class="tr"><span>regiao_saude</span><span>Abc</span></div>
+          <div class="tr"><span>populacao</span><span>123</span></div>
+        </div>
+        <div class="link"><span class="ln"></span><span class="lb">1 : N</span></div>
+        <div class="tcard fact">
+          <div class="th"><span>dengue_sinan</span><span style="font-size:11px">fatos</span></div>
+          <div class="tr"><span class="key">co_municipio_notificacao</span><span>Abc</span></div>
+          <div class="tr"><span class="key">dt_notificacao</span><span>Data</span></div>
+          <div class="tr"><span>tp_zona_residencia</span><span>Abc</span></div>
+          <div class="tr"><span>dt_encerramento</span><span>Data</span></div>
+          <div class="tr"><span>+ 162 colunas</span><span></span></div>
+        </div>
+        <div class="link"><span class="ln"></span><span class="lb">N : 1</span></div>
+        <div class="tcard dim">
+          <div class="th"><span>calendario</span><span style="font-size:11px">dimensão</span></div>
+          <div class="tr"><span class="key">data</span><span>Data · chave</span></div>
+          <div class="tr"><span>ano</span><span>123</span></div>
+          <div class="tr"><span>semana_epidemiologica</span><span>123</span></div>
+          <div class="tr"><span>mes</span><span>Abc</span></div>
+        </div>
+      </div>
+
+      <section class="card" aria-label="Verificação do modelo">
+        <span class="ph">Verificações</span>
+        <div class="step"><span class="tok f">OK</span><span>Todas as chaves têm tipo compatível.</span></div>
+        <div class="step"><span class="tok o">Aviso</span><span>Há municípios na tabela de fatos sem correspondência em <b>municipios</b>.</span></div>
+        <span class="vs">As verificações rodam sozinhas ao salvar. Nada depende da IA.</span>
+      </section>
+    </main>
+
+    <aside class="side" aria-label="Medidas">
+      <span class="ph">Medidas</span>
+      <div class="m"><b>Total de casos</b><span class="vs">Contar linhas de dengue_sinan</span></div>
+      <div class="m on"><b>% encerrados</b><span class="vs">Selecionada · editando</span></div>
+      <div class="m"><b>Casos por semana</b><span class="vs">Média de Total de casos por semana</span></div>
+
+      <span class="ph" style="margin-top:6px">Construtor de medida</span>
+      <div class="build">
+        <div class="step"><span class="tok o">Nome</span><span class="tok">% encerrados</span></div>
+        <div class="step"><span class="tok o">Calcular</span><span class="tok f">Contar linhas</span><span class="tok o">onde</span><span class="tok">dt_encerramento</span><span class="tok o">não é vazio</span></div>
+        <div class="step"><span class="tok o">Dividir por</span><span class="tok f">Total de casos</span></div>
+        <div class="step"><span class="tok o">Formato</span><span class="tok">Porcentagem · 0 casas</span></div>
+      </div>
+      <pre class="sql"><span class="k">SELECT</span>
+  <span class="k">COUNT</span>(*) <span class="k">FILTER</span> (<span class="k">WHERE</span> dt_encerramento <span class="k">IS NOT NULL</span>)
+  * 1.0 / <span class="k">COUNT</span>(*) <span class="k">AS</span> pct_encerrados
+<span class="k">FROM</span> dengue_sinan</pre>
+      <span class="vs">O construtor escreve o SQL; as medidas valem em qualquer visual e respeitam os filtros.</span>
+      <div class="sugg">
+        <span class="vt" style="font-weight:700">Descrever em palavras <span class="ia">IA OPCIONAL</span></span>
+        <span class="vs">Escreva “proporção de casos já encerrados” e a IA preenche o construtor. Você confere cada passo antes de salvar.</span>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

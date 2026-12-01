@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Início</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.app{min-height:900px;display:flex;flex-direction:column;background:#F4F7FA;color:#14202E;font-family:Inter,system-ui,sans-serif;font-size:14px}
+.top{min-height:56px;background:#fff;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;gap:20px;padding:0 24px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px}.logo b{color:#17806F}
+.tabs{display:flex;gap:4px}
+.tab{padding:8px 14px;border-radius:8px;color:#5B6B7C;font-weight:600;text-decoration:none}
+.tab.on{background:#E3EEF7;color:#0E3A5F}
+.role{font-size:10px;font-weight:700;color:#5B6B7C;border:1px solid #CBD5E1;border-radius:999px;padding:1px 6px;margin-left:4px}
+.search{margin-left:auto;height:36px;min-width:280px;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;display:flex;align-items:center;color:#5B6B7C;background:#F8FAFC}
+.av{width:30px;height:30px;border-radius:50%;background:#E3EEF7;color:#0E3A5F;font-weight:700;display:grid;place-items:center}
+.btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#14202E;font:600 13px Inter,system-ui,sans-serif}
+.btn.pri{background:#0E3A5F;border-color:#0E3A5F;color:#fff}
+.page{width:100%;max-width:1120px;margin:0 auto;padding:36px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px}
+h1{margin:0;font-size:28px;font-weight:800;color:#0E3A5F}
+.sub{margin:4px 0 0;color:#5B6B7C}
+.ask{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #9FB6CC;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(14,58,95,.08)}
+.ask .in{flex:1;color:#5B6B7C;font-size:15px}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;font-weight:500;font-size:13px}
+.ph{font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#5B6B7C;margin-bottom:10px;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.proj{background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#14202E}
+.cover{height:92px;background:linear-gradient(120deg,#0E3A5F,#17806F);position:relative}
+.cover.b{background:linear-gradient(120deg,#33475B,#7FB2E5)}
+.cover span{position:absolute;left:14px;bottom:10px;color:#fff;font-weight:700;font-size:12px;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 9px}
+.pb{padding:14px;display:flex;flex-direction:column;gap:4px}
+.pb b{font-size:16px}
+.pb small{color:#5B6B7C}
+.new{border:2px dashed #9FB6CC;border-radius:14px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#0E3A5F;font-weight:700;background:transparent}
+.new small{color:#5B6B7C;font-weight:400}
+.foot{font-size:11px;color:#5B6B7C}
+</style>
+</helmet>
+<div class="app">
+  <header class="top">
+    <span class="logo">SIG<b>DATA</b></span>
+    <nav class="tabs" aria-label="Navegação principal">
+      <a class="tab on" href="Inicio.dc.html">Projetos</a>
+      <a class="tab" href="Main.dc.html">Relatórios</a>
+      <a class="tab" href="Modelo.dc.html">Dados<span class="role">analista</span></a>
+    </nav>
+    <span class="search">Buscar projetos e perguntas…</span>
+    <span class="av" aria-label="Conta de Lucas">L</span>
+  </header>
+
+  <main class="page">
+    <div>
+      <h1>Olá, Lucas</h1>
+      <p class="sub">Pergunte algo a um dataset ou continue um projeto.</p>
+    </div>
+
+    <div class="ask" role="group" aria-label="Pergunta rápida">
+      <span class="in">Pergunte aos seus dados…</span>
+      <span class="chip">Dengue – SINAN ▾</span>
+      <a class="btn pri" href="PerguntarResposta.dc.html" style="text-decoration:none;line-height:36px;color:#fff">Perguntar</a>
+    </div>
+
+    <section>
+      <span class="ph">Seus projetos</span>
+      <div class="grid">
+        <a class="proj" href="PerguntarResposta.dc.html">
+          <div class="cover"><span>Dengue – SINAN</span></div>
+          <div class="pb"><b>Vigilância de dengue · Piauí</b><small>12 perguntas · 6 cartões no relatório</small><small>Atualizado hoje</small></div>
+        </a>
+        <a class="proj" href="PerguntarVazio.dc.html">
+          <div class="cover b"><span>Obras NIS</span></div>
+          <div class="pb"><b>Obras e infraestrutura</b><small>3 perguntas · 1 cartão no relatório</small><small>Atualizado ontem</small></div>
+        </a>
+        <div class="new"><span style="font-size:26px" aria-hidden="true">+</span>Novo projeto<small>Escolha um dataset para começar</small></div>
+      </div>
+    </section>
+    <span class="foot">Telas ilustrativas: a lista, os nomes e os números são exemplos.</span>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

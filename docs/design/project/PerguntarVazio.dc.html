@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Perguntar — início</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.app{min-height:960px;display:flex;flex-direction:column;background:#F4F7FA;color:#14202E;font-family:Inter,system-ui,sans-serif;font-size:14px}
+.top{min-height:56px;background:#fff;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;gap:20px;padding:0 20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px}.logo b{color:#17806F}
+.proj{color:#5B6B7C;font-weight:500}
+.tabs{display:flex;gap:4px}
+.tab{padding:8px 14px;border-radius:8px;color:#5B6B7C;font-weight:600;text-decoration:none}
+.tab.on{background:#E3EEF7;color:#0E3A5F}
+.role{font-size:10px;font-weight:700;color:#5B6B7C;border:1px solid #CBD5E1;border-radius:999px;padding:1px 6px;margin-left:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;font-weight:500;font-size:13px}
+.av{width:30px;height:30px;border-radius:50%;background:#E3EEF7;color:#0E3A5F;font-weight:700;display:grid;place-items:center}
+.btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#14202E;font:600 13px Inter,system-ui,sans-serif}
+.btn.pri{background:#0E3A5F;border-color:#0E3A5F;color:#fff}
+.main{display:flex;flex:1;flex-wrap:wrap}
+.hist{width:270px;background:#fff;border-right:1px solid #E2E8F0;padding:16px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
+.ph{font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#5B6B7C}
+.q{padding:9px 10px;border-radius:8px;line-height:1.35}
+.saved{margin-top:auto;border:1px solid #E2E8F0;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.col{flex:1 1 600px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box;gap:24px}
+h1{margin:0;font-size:34px;font-weight:800;color:#0E3A5F;text-align:center}
+.sub{margin:0;color:#5B6B7C;text-align:center;max-width:560px;line-height:1.5}
+.comp{width:100%;max-width:760px;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid #9FB6CC;border-radius:16px;padding:14px 16px;box-shadow:0 6px 24px rgba(14,58,95,.08)}
+.comp .in{color:#5B6B7C;font-size:16px;min-height:44px}
+.comp .bt{display:flex;gap:8px;align-items:center}
+.sugs{width:100%;max-width:760px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sg{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;line-height:1.4;color:#14202E}
+.sg small{display:block;color:#5B6B7C;margin-top:2px}
+.rec{width:100%;max-width:760px;display:flex;flex-direction:column;gap:8px}
+.rc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.mini b{font-size:13px}
+.mini .spark{display:flex;align-items:flex-end;gap:3px;height:32px}
+.mini .spark i{display:block;width:10px;background:#0E3A5F;border-radius:2px 2px 0 0}
+.foot{font-size:11px;color:#5B6B7C}
+.steps{display:flex;gap:8px;align-items:center;padding:10px 20px;background:#fff;border-bottom:1px solid #E2E8F0;font-size:12px;color:#5B6B7C;flex-wrap:wrap}
+.steps .s{display:flex;gap:6px;align-items:center;font-weight:600}
+.steps .n{width:20px;height:20px;border-radius:50%;border:1px solid #CBD5E1;display:grid;place-items:center;font-size:11px;background:#fff}
+.steps .s.done .n{background:#17806F;border-color:#17806F;color:#fff}
+.steps .s.on{color:#0E3A5F}.steps .s.on .n{background:#0E3A5F;border-color:#0E3A5F;color:#fff}
+.steps .ar{color:#8AA0B5}
+.tab.sec{margin-left:16px;border:1px dashed #CBD5E1;font-weight:500}
+</style>
+</helmet>
+<div class="app">
+  <header class="top">
+    <span class="logo">SIG<b>DATA</b></span>
+    <span class="proj">Vigilância de dengue · Piauí</span>
+    <nav class="tabs" aria-label="Áreas do projeto">
+      <a class="tab on" href="PerguntarVazio.dc.html">Perguntar</a>
+      <a class="tab" href="Main.dc.html">Relatório</a>
+      <a class="tab sec" href="Modelo.dc.html">Dados<span class="role">analista</span></a>
+    </nav>
+    <span class="chip" style="margin-left:auto">Dengue – SINAN ▾</span>
+    <span class="av" aria-label="Conta de Lucas">L</span>
+  </header>
+  <nav class="steps" aria-label="Passos da análise">
+    <span class="s on"><span class="n">1</span>Perguntar</span>
+    <span class="ar" aria-hidden="true">→</span>
+    <span class="s"><span class="n">2</span>Resposta</span>
+    <span class="ar" aria-hidden="true">→</span>
+    <span class="s"><span class="n">3</span>Refinar</span>
+    <span class="ar" aria-hidden="true">→</span>
+    <span class="s"><span class="n">4</span>Relatório</span>
+    <span class="ar" aria-hidden="true">→</span>
+    <span class="s"><span class="n">5</span>Compartilhar</span>
+  </nav>
+
+  <div class="main">
+    <aside class="hist" aria-label="Perguntas anteriores">
+      <span class="btn pri" style="text-align:center;line-height:36px">+ Nova pergunta</span>
+      <span class="ph" style="margin-top:8px">Hoje</span>
+      <div class="q"><a href="PerguntarResposta.dc.html" style="color:#14202E;text-decoration:none">Quais municípios concentram mais casos em 2024?</a></div>
+      <div class="q">Como os casos evoluíram por semana?</div>
+      <div class="q">Qual a proporção de casos encerrados?</div>
+      <div class="saved">
+        <b>6 cartões salvos</b>
+        <a href="Main.dc.html" style="color:#0E3A5F;font-weight:600">Abrir relatório →</a>
+      </div>
+    </aside>
+
+    <main class="col">
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+        <h1>O que você quer saber?</h1>
+        <p class="sub">Pergunte em português. Cada resposta vira um cartão que mostra o gráfico, o resumo e de onde vieram os números.</p>
+      </div>
+
+      <div class="comp">
+        <span class="in">Ex.: quais municípios têm mais casos em 2024?</span>
+        <div class="bt">
+          <span class="chip">Dengue – SINAN</span>
+          <span class="chip">Ano: 2024</span>
+          <button class="btn pri" type="button" style="margin-left:auto" aria-label="Enviar pergunta">Perguntar</button>
+        </div>
+      </div>
+
+      <div class="sugs" aria-label="Perguntas sugeridas">
+        <div class="sg">Casos por município<small>co_municipio_notificacao × total de casos</small></div>
+        <div class="sg">Evolução por semana<small>dt_notificacao × total de casos</small></div>
+        <div class="sg">Proporção de casos encerrados<small>dt_encerramento preenchida</small></div>
+        <div class="sg">Casos por zona de residência<small>tp_zona_residencia × total de casos</small></div>
+      </div>
+
+      <div class="rec">
+        <span class="ph">Continuar de onde parou</span>
+        <div class="rc">
+          <div class="mini"><b>Casos por semana</b><span class="foot">Salvo no relatório</span><span class="spark" aria-hidden="true"><i style="height:30%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:70%"></i></span></div>
+          <div class="mini"><b>Casos por município</b><span class="foot">Salvo no relatório</span><span class="spark" aria-hidden="true"><i style="height:100%"></i><i style="height:55%"></i><i style="height:36%"></i><i style="height:22%"></i><i style="height:16%"></i></span></div>
+          <div class="mini"><b>% encerrados</b><span class="foot">Rascunho</span><span class="spark" aria-hidden="true"><i style="height:62%"></i></span></div>
+        </div>
+      </div>
+      <span class="foot">Valores ilustrativos.</span>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
