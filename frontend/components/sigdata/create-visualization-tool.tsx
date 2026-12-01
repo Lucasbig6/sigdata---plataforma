@@ -2,7 +2,7 @@
 
 import { BookmarkPlus, Check, Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { JSONSchema7 } from "ai";
 import {
   useAssistantTool,
@@ -19,6 +19,7 @@ import { WidgetView } from "./widget-view";
 import { checkResultFor, fetchResult, widgetDataFromResult } from "@/lib/results/client";
 import type { AnalyticResult } from "@/lib/domain/sources";
 import { usePageMode } from "@/components/workspace/page-mode";
+import { RefineDrawer, type RefineSpec } from "./refine-drawer";
 import { ResultProvenance } from "./result-provenance";
 
 export type CreateVisualizationArgs = {
@@ -189,24 +190,35 @@ const CreateVisualizationUI = (
   const [queryResult, setQueryResult] = useState<AnalyticResult | null>(null);
   const { setMode } = usePageMode();
 
-  const kind: WidgetKind = isWidgetKind(args?.kind) ? args.kind : "linha";
+  // ajustes do usuário na gaveta "Refinar": só mudam como o resultado é mostrado
+  const [refined, setRefined] = useState<RefineSpec | null>(null);
+  const [refineOpen, setRefineOpen] = useState(false);
+  const viewArgs = useMemo(
+    () =>
+      args && refined
+        ? { ...args, kind: refined.kind, titulo: refined.title, x: refined.x, y: refined.y, ys: undefined, splitBy: refined.splitBy }
+        : args,
+    [args, refined],
+  );
+
+  const kind: WidgetKind = isWidgetKind(viewArgs?.kind) ? viewArgs.kind : "linha";
   const Icon = WIDGET_ICON[kind];
-  const titulo = (args?.titulo ?? "").trim() || WIDGET_KIND_LABELS[kind];
+  const titulo = (viewArgs?.titulo ?? "").trim() || WIDGET_KIND_LABELS[kind];
   const running = status?.type === "running" || status?.type === "requires-action";
   const failed = status?.type === "incomplete" || (result != null && result.ok === false);
   const ready = result?.ok === true;
 
   // desenha a visualização assim que a ferramenta validou os dados
   useEffect(() => {
-    if (!ready || !args) return;
+    if (!ready || !viewArgs) return;
     let cancelled = false;
-    resolveWidgetData({ ...args, kind })
+    resolveWidgetData({ ...viewArgs, kind })
       .then((next) => !cancelled && setData(next))
       .catch((err: Error) => !cancelled && setError(err.message));
     return () => {
       cancelled = true;
     };
-  }, [ready, args, kind]);
+  }, [ready, viewArgs, kind]);
 
   // consulta de origem do gráfico (transparência: de onde vieram os números)
   const resultId = args?.resultId;
@@ -265,7 +277,7 @@ const CreateVisualizationUI = (
               {WIDGET_KIND_LABELS[kind]}
             </span>
           </div>
-          <p className="text-xs text-muted-foreground">{args ? kindSummary(args) : "Aguardando dados…"}</p>
+          <p className="text-xs text-muted-foreground">{viewArgs ? kindSummary(viewArgs) : "Aguardando dados…"}</p>
           {error ? <p className="text-xs text-destructive">{error}</p> : null}
           {!error && failed && result && !result.ok ? (
             <p className="text-xs text-destructive">{result.error}</p>
@@ -294,20 +306,27 @@ const CreateVisualizationUI = (
           ) : failed ? (
             <span className="text-[11px] text-destructive">Falha</span>
           ) : (
-            <Button
-              type="button"
-              size="xs"
-              onClick={handleSave}
-              className={cn((busy || !data) && "pointer-events-none opacity-60")}
-              disabled={busy || !data}
-            >
-              {busy ? (
-                <Loader2 className="size-3 animate-spin" aria-hidden />
-              ) : (
-                <BookmarkPlus className="size-3" aria-hidden />
-              )}
-              Salvar no relatório
-            </Button>
+            <>
+              {ready && args?.resultId ? (
+                <Button type="button" size="xs" variant="outline" onClick={() => setRefineOpen(true)}>
+                  Refinar
+                </Button>
+              ) : null}
+              <Button
+                type="button"
+                size="xs"
+                onClick={handleSave}
+                className={cn((busy || !data) && "pointer-events-none opacity-60")}
+                disabled={busy || !data}
+              >
+                {busy ? (
+                  <Loader2 className="size-3 animate-spin" aria-hidden />
+                ) : (
+                  <BookmarkPlus className="size-3" aria-hidden />
+                )}
+                Salvar no relatório
+              </Button>
+            </>
           )}
         </div>
       </div>
@@ -326,6 +345,19 @@ const CreateVisualizationUI = (
         <div className="mt-2">
           <ResultProvenance result={queryResult} />
         </div>
+      ) : null}
+
+      {args ? (
+        <RefineDrawer
+          open={refineOpen}
+          onOpenChange={setRefineOpen}
+          resultId={args.resultId}
+          initial={refined ?? { title: titulo, kind, x: args.x, y: args.y, splitBy: args.splitBy }}
+          onApply={(spec) => {
+            setRefined(spec);
+            return null;
+          }}
+        />
       ) : null}
     </div>
   );
