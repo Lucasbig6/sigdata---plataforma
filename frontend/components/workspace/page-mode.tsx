@@ -1,8 +1,7 @@
 "use client";
 
-import { BookOpenText, LayoutDashboard } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { cn } from "@/lib/utils";
+import { HeaderTab } from "@/components/sigdata/app-header";
 
 export type PageMode = "notebook" | "dashboard";
 
@@ -21,32 +20,21 @@ export const usePageMode = () => {
   return { mode, setMode };
 };
 
-const MODES: { id: PageMode; label: string; icon: typeof BookOpenText }[] = [
-  { id: "notebook", label: "Perguntar", icon: BookOpenText },
-  { id: "dashboard", label: "Relatório", icon: LayoutDashboard },
+const MODES: { id: PageMode; label: string }[] = [
+  { id: "notebook", label: "Perguntar" },
+  { id: "dashboard", label: "Relatório" },
 ];
 
-/** Alterna a mesma página entre perguntar (agente + blocos) e o relatório (cartões salvos em grade). */
-export const PageModeToggle = () => {
+/** Abas do projeto: a mesma página em dois modos, perguntar (agente + blocos) ou relatório (cartões salvos). */
+export const PageTabs = () => {
   const { mode, setMode } = usePageMode();
   return (
-    <div role="tablist" aria-label="Modo da página" className="flex shrink-0 items-center rounded-lg border border-border bg-muted/40 p-0.5">
+    <>
       {MODES.map((entry) => (
-        <button
-          key={entry.id}
-          type="button"
-          role="tab"
-          aria-selected={mode === entry.id}
-          onClick={() => setMode(entry.id)}
-          className={cn(
-            "flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50",
-            mode === entry.id ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          <entry.icon className="size-3.5" aria-hidden />
-          <span className="hidden sm:inline">{entry.label}</span>
-        </button>
+        <HeaderTab key={entry.id} active={mode === entry.id} onClick={() => setMode(entry.id)}>
+          {entry.label}
+        </HeaderTab>
       ))}
-    </div>
+    </>
   );
 };

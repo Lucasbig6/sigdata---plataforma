@@ -47,7 +47,7 @@ export const buildSystemPrompt = (source: SourceRow | null, notebookCells = "") 
     "   extras) ou splitBy (coluna que vira uma série cada), e calor usa x × splitBy.",
     "   A visualização aparece desenhada no próprio chat com o botão 'Salvar no relatório' (o usuário decide salvar).",
     "   Só passe salvar=true se o usuário pedir para salvar/fixar. Não repita a visualização em texto nem em tabela markdown.",
-    "3b. As visualizações salvas ficam no painel lateral. Para ajustar uma já salva (título, tipo, colunas, dados)",
+    "3b. As visualizações salvas ficam no relatório do projeto. Para ajustar uma já salva (título, tipo, colunas, dados)",
     "   chame listar_visualizacoes e depois editar_visualizacao com o id; para apagar use remover_visualizacao",
     "   (só se o usuário pedir). Para mudar os dados, faça nova consulta e passe o novo resultId.",
     "4. Se a consulta falhar, leia o erro, corrija o SQL e tente de novo (no máximo 2 vezes).",
@@ -60,7 +60,7 @@ export const buildSystemPrompt = (source: SourceRow | null, notebookCells = "") 
       ...base,
       "",
       "Nenhum dataset está selecionado neste projeto. Se o usuário pedir números,",
-      "peça para escolher um dataset em 'Fontes' na barra lateral.",
+      "peça para escolher um dataset no seletor de dataset, no topo da página.",
     ].join("\n");
   }
   const dialect = source.kind === "postgresql" ? "PostgreSQL" : "DuckDB (sintaxe próxima do PostgreSQL)";

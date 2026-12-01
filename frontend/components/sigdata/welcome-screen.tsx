@@ -12,7 +12,6 @@ import { isWorkspaceSource } from "@/lib/domain/sources";
 import { useNotebooksStore } from "@/lib/notebooks/store";
 import { sourceSummary, suggestQuestions } from "@/lib/workspace/suggestions";
 import { cn } from "@/lib/utils";
-import { Logo } from "./logo";
 
 const SuggestedPrompts = ({ prompts }: { prompts: string[] }) => {
   const chat = useAISDKChat();
@@ -119,8 +118,6 @@ export const WelcomeScreen = () => {
         hasBlocks ? "py-4" : "py-10 sm:py-16",
       )}
     >
-      {hasBlocks ? null : <Logo className="h-14 w-auto sm:h-16" />}
-
       <div className={cn("max-w-2xl flex-col gap-3", hasBlocks ? "hidden" : "flex")}>
         <h1 className="text-3xl font-medium tracking-tight text-balance text-foreground sm:text-4xl">
           O que você quer saber?

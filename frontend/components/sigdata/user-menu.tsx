@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { LayoutDashboard, LogOut, ShieldCheck, UserRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { ROLE_LABELS } from "@shared/domain/roles";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -93,6 +93,10 @@ export const UserMenu = () => {
           </div>
         </div>
         <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => router.push("/dashboards")}>
+          <LayoutDashboard className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+          Dashboards compartilháveis
+        </DropdownMenuItem>
         {role === "admin" ? (
           <>
             <DropdownMenuItem onClick={() => router.push("/admin")}>

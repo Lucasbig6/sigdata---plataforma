@@ -16,6 +16,7 @@ import { QueryNodeTool } from "@/components/workspace/notebook/query-node";
 import { PageDashboard } from "@/components/workspace/page-dashboard";
 import { usePageMode } from "@/components/workspace/page-mode";
 import { Button } from "@/components/ui/button";
+import { api } from "@/lib/api/client";
 import { useChatStore } from "@/lib/chat/store";
 import { DEFAULT_NOTEBOOK_TITLE, useNotebooksStore } from "@/lib/notebooks/store";
 
@@ -50,6 +51,40 @@ const NotebookTitleBinder = ({ notebookId }: { notebookId: string }) => {
   return null;
 };
 
+/**
+ * Pergunta vinda da tela inicial (?q=): espera o servidor registrar o dataset do
+ * projeto novo e envia a pergunta uma única vez.
+ */
+const AutoAsk = ({ notebookId }: { notebookId: string }) => {
+  const chat = useAISDKChat();
+  const params = useSearchParams();
+  const router = useRouter();
+  const sent = useRef(false);
+  const question = params.get("q");
+
+  useEffect(() => {
+    if (!question || !chat || sent.current) return;
+    sent.current = true;
+    const wanted = useNotebooksStore.getState().notebooks.find((entry) => entry.id === notebookId)?.sourceId ?? null;
+
+    const run = async () => {
+      // o dataset é gravado em segundo plano; sem ele a primeira resposta sairia sem fonte
+      for (let attempt = 0; wanted && attempt < 12; attempt++) {
+        const projects = await api<{ id: string; sourceId: string | null }[]>("/api/projects").catch(() => []);
+        if (projects.find((project) => project.id === notebookId)?.sourceId === wanted) break;
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+      const query = new URLSearchParams(params.toString());
+      query.delete("q");
+      router.replace(`/workspace?${query.toString()}`);
+      await chat.sendMessage({ text: question });
+    };
+    void run();
+  }, [chat, notebookId, params, question, router]);
+
+  return null;
+};
+
 const AssistantRuntimeInner = ({
   notebookId,
   initialMessages,
@@ -79,6 +114,7 @@ const AssistantRuntimeInner = ({
       <QueryNodeTool />
       <PanelTools />
       <NotebookTitleBinder notebookId={notebookId} />
+      <AutoAsk notebookId={notebookId} />
       <AppShell>
         <PageContent />
       </AppShell>

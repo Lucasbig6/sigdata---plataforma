@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Code2, Database, Plus, Table2 } from "lucide-react";
+import { Code2, Database, Plus, Table2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -14,10 +14,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { SourceTile } from "@/components/fontes/source-tile";
-import { LogoMark } from "@/components/sigdata/logo";
-import { ThemeToggle } from "@/components/sigdata/theme-toggle";
+import { AppHeader, DadosTab, HeaderTab } from "@/components/sigdata/app-header";
 import { RoleGate } from "@/components/sigdata/role-gate";
-import { UserMenu } from "@/components/sigdata/user-menu";
 import { useDatasetsStore, type Dataset } from "@/lib/datasets/store";
 import { cn } from "@/lib/utils";
 
@@ -114,37 +112,29 @@ function FontesDeDadosContent() {
 
   return (
     <div className="min-h-dvh bg-background">
-      <header className="sticky top-0 z-20 border-b border-border/60 bg-card/70 backdrop-blur">
-        <div className="flex h-20 items-center gap-2 px-15 sm:gap-7">
-          <Link
-            href="/"
-            aria-label="Voltar ao início"
-            className="grid size-10 shrink-0 place-items-center rounded-md border border-border/70 text-foreground transition-colors hover:bg-muted/60"
-          >
-            <ArrowLeft className="size-4" aria-hidden />
-          </Link>
-          <LogoMark className="h-11 w-auto shrink-0" />
-          <div className="min-w-0">
-            <h1 className="text-base font-semibold text-foreground">Fontes de dados</h1>
-            <p className="truncate text-xs text-muted-foreground">
-              Arquivos, bancos e datasets que o assistente pode consultar
-            </p>
-          </div>
-          <div className="ml-auto flex items-center gap-2">
-            <Link
-              href="/fontes-de-dados/editor"
-              className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              <Code2 className="size-4" aria-hidden />
-              Editor SQL
-            </Link>
-            <ThemeToggle />
-            <UserMenu />
-          </div>
-        </div>
-      </header>
+      <AppHeader
+        tabs={
+          <>
+            <HeaderTab href="/">Projetos</HeaderTab>
+            <DadosTab active />
+          </>
+        }
+      />
 
       <main className="mx-auto px-30 py-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">Dados</h1>
+            <p className="text-sm text-muted-foreground">Arquivos, bancos e datasets que o assistente pode consultar</p>
+          </div>
+          <Link
+            href="/fontes-de-dados/editor"
+            className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            <Code2 className="size-4" aria-hidden />
+            Editor SQL
+          </Link>
+        </div>
         <TabBar active={tab} counts={{ fontes: sources.length, datasets: saved.length }} onChange={changeTab} />
 
         {loadError ? <p className="mb-4 text-sm text-destructive">{loadError}</p> : null}
@@ -182,7 +172,7 @@ function FontesDeDadosContent() {
                 </span>
                 <p className="text-sm font-medium text-foreground">Nenhuma fonte ainda</p>
                 <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
-                  Envie um CSV/XLSX ou conecte um banco PostgreSQL acima. Depois escolha a fonte na barra lateral do
+                  Envie um CSV/XLSX ou conecte um banco PostgreSQL acima. Depois escolha a fonte no seletor de dataset do
                   projeto para o assistente consultar.
                 </p>
               </div>
@@ -222,7 +212,7 @@ function FontesDeDadosContent() {
                 <p className="text-sm font-medium text-foreground">Nenhum dataset salvo ainda</p>
                 <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
                   No editor SQL, trate os dados com uma consulta e use &quot;Salvar como dataset&quot;. Ele aparece aqui e
-                  na barra lateral dos projetos, para as análises.
+                  no seletor de dataset dos projetos, para as análises.
                 </p>
               </div>
             ) : (

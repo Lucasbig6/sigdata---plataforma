@@ -8,6 +8,7 @@ import { useCellsStore } from "@/lib/cells/store";
 import { usePanelStore, type PanelWidget } from "@/lib/panel/store";
 import { cn } from "@/lib/utils";
 import { OutputTable } from "./notebook/cell-output";
+import { CreateDashboardButton } from "./create-dashboard-button";
 import { ReportCard } from "./report-card";
 import { useProjectBlocks } from "./notebook/cell-slots";
 import { InputControl } from "./notebook/input-block";
@@ -105,7 +106,8 @@ export const PageDashboard = ({ onOpenNotebook }: { onOpenNotebook: () => void }
   return (
     <div className="h-full overflow-y-auto">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6">
-        <div className="flex items-center justify-end">
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          {cards.length > 0 ? <CreateDashboardButton notebookId={projectId} /> : null}
           <Button size="sm" variant="outline" onClick={() => void refreshAll()} disabled={refreshing}>
             <RefreshCw className={cn(refreshing && "animate-spin")} aria-hidden />
             Atualizar dados

@@ -265,7 +265,7 @@ export const SqlEditor = ({
     const dataset = await createDataset({ sourceId: source.id, sql: run.sql, ...input });
     setNotice({
       ok: true,
-      text: `Dataset "${dataset.name}" criado com ${(dataset.definition?.rowCount ?? 0).toLocaleString("pt-BR")} linhas. Escolha-o na barra lateral de um projeto para analisar.`,
+      text: `Dataset "${dataset.name}" criado com ${(dataset.definition?.rowCount ?? 0).toLocaleString("pt-BR")} linhas. Escolha-o no seletor de dataset de um projeto para analisar.`,
     });
   };
 

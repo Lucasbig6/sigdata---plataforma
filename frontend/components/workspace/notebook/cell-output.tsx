@@ -70,7 +70,7 @@ export const OutputTable = ({ result }: { result: AnalyticResult }) => {
 
 /**
  * Saída de uma célula (SQL do usuário ou consulta da IA): tabela ou visualização
- * rápida, com baixar CSV e salvar no Estúdio do projeto.
+ * rápida, com baixar CSV e salvar no relatório do projeto.
  */
 export const CellOutput = ({ result, title }: { result: AnalyticResult; title: string }) => {
   const notebookId = useSearchParams().get("notebook");
@@ -93,7 +93,7 @@ export const CellOutput = ({ result, title }: { result: AnalyticResult; title: s
       const data = view === "tabela" ? widgetDataFromResult(result, "tabela") : chart && "data" in chart ? chart.data : null;
       if (!data) return;
       const widget = addWidget(notebookId, { kind: view, title: title || result.title, ...data });
-      if (!widget) throw new Error("O Estúdio atingiu o limite de visualizações.");
+      if (!widget) throw new Error("O relatório atingiu o limite de visualizações.");
       setSavedKinds((kinds) => [...kinds, view]);
     } catch (err) {
       setError((err as Error).message);
@@ -147,7 +147,7 @@ export const CellOutput = ({ result, title }: { result: AnalyticResult; title: s
             className="flex h-6 items-center gap-1 rounded-md border border-border px-2 text-[11px] font-medium text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-60"
           >
             {saved ? <Check className="size-3 text-primary" aria-hidden /> : <BookmarkPlus className="size-3" aria-hidden />}
-            {saved ? "No Estúdio" : "Salvar no Estúdio"}
+            {saved ? "No relatório" : "Salvar no relatório"}
           </button>
         </div>
       </div>
