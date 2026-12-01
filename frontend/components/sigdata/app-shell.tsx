@@ -15,6 +15,7 @@ import { UserMenu } from "./user-menu";
 import { WorkPanel } from "./work-panel";
 import { WorkspaceTitle } from "./workspace-title";
 import { PageModeToggle } from "@/components/workspace/page-mode";
+import { StepBar } from "@/components/workspace/step-bar";
 
 const PANEL_BREAKPOINT = "(min-width: 1024px)";
 
@@ -143,6 +144,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
           <ThemeToggle />
           <UserMenu />
         </header>
+        {section === "conversa" ? <StepBar /> : null}
 
         <div className="relative flex min-h-0 flex-1">
           <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">

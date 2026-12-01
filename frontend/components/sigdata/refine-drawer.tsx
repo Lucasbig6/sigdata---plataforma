@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import type { AnalyticResult } from "@/lib/domain/sources";
 import { WIDGET_KIND_LABELS, type WidgetKind } from "@/lib/panel/store";
+import { useRefineState } from "@/lib/refine-state";
 import { checkResultFor, fetchResult, widgetDataFromResult } from "@/lib/results/client";
 import { cn } from "@/lib/utils";
 import { WIDGET_KINDS, isChartKind } from "@shared/panel";
@@ -216,9 +217,12 @@ export const RefineDrawer = ({
   // o corpo só nasce na primeira abertura (não consulta nada antes) e recomeça a cada abertura;
   // fica montado durante a animação de saída para a gaveta não piscar em branco
   const [session, setSession] = useState(0);
+  const setRefining = useRefineState((state) => state.setOpen);
   useEffect(() => {
     if (open) setSession((value) => value + 1);
-  }, [open]);
+    setRefining(open);
+    return () => setRefining(false);
+  }, [open, setRefining]);
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
