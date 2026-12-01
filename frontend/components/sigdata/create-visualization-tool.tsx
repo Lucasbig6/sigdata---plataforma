@@ -18,7 +18,7 @@ import { WIDGET_ICON } from "./widget-icons";
 import { WidgetView } from "./widget-view";
 import { checkResultFor, fetchResult, widgetDataFromResult } from "@/lib/results/client";
 import type { AnalyticResult } from "@/lib/domain/sources";
-import { useSigdata } from "@/lib/sigdata-store";
+import { usePageMode } from "@/components/workspace/page-mode";
 import { ResultProvenance } from "./result-provenance";
 
 export type CreateVisualizationArgs = {
@@ -77,7 +77,7 @@ export const createVisualizationParameters: JSONSchema7 = {
     salvar: {
       type: "boolean",
       description:
-        "true só quando o usuário pediu explicitamente para salvar/fixar no painel. Por padrão a visualização aparece no chat com o botão Salvar visualização.",
+        "true só quando o usuário pediu explicitamente para salvar/fixar no painel. Por padrão a visualização aparece no chat com o botão Salvar no relatório.",
     },
   },
   required: ["kind", "titulo"],
@@ -187,7 +187,7 @@ const CreateVisualizationUI = (
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<WidgetData | null>(null);
   const [queryResult, setQueryResult] = useState<AnalyticResult | null>(null);
-  const setPanelCollapsed = useSigdata((state) => state.setPanelCollapsed);
+  const { setMode } = usePageMode();
 
   const kind: WidgetKind = isWidgetKind(args?.kind) ? args.kind : "linha";
   const Icon = WIDGET_ICON[kind];
@@ -285,10 +285,10 @@ const CreateVisualizationUI = (
               </span>
               <button
                 type="button"
-                onClick={() => setPanelCollapsed(false)}
+                onClick={() => setMode("dashboard")}
                 className="font-medium underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/50"
               >
-                Ver no Estúdio
+                Ver no relatório
               </button>
             </span>
           ) : failed ? (
@@ -306,7 +306,7 @@ const CreateVisualizationUI = (
               ) : (
                 <BookmarkPlus className="size-3" aria-hidden />
               )}
-              Salvar visualização
+              Salvar no relatório
             </Button>
           )}
         </div>
@@ -337,7 +337,7 @@ const createVisualizationTool = {
   description:
     "Cria uma visualização (linha, barras, kpi ou tabela) a partir de um resultado de consultar_dados. " +
     "Passe resultId e as colunas x (categoria) e y (valor). " +
-    "A visualização aparece desenhada no chat com o botão Salvar visualização; " +
+    "A visualização aparece desenhada no chat com o botão Salvar no relatório; " +
     "o usuário salva no painel lateral (ou use salvar=true se ele pedir para salvar).",
   parameters: createVisualizationParameters,
   execute: executeCreateVisualization,

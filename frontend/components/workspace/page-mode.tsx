@@ -22,11 +22,11 @@ export const usePageMode = () => {
 };
 
 const MODES: { id: PageMode; label: string; icon: typeof BookOpenText }[] = [
-  { id: "notebook", label: "Notebook", icon: BookOpenText },
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { id: "notebook", label: "Perguntar", icon: BookOpenText },
+  { id: "dashboard", label: "Relatório", icon: LayoutDashboard },
 ];
 
-/** Alterna a mesma página entre notebook (blocos + agente) e dashboard (grade). */
+/** Alterna a mesma página entre perguntar (agente + blocos) e o relatório (cartões salvos em grade). */
 export const PageModeToggle = () => {
   const { mode, setMode } = usePageMode();
   return (

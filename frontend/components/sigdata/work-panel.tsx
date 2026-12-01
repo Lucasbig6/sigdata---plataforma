@@ -241,7 +241,7 @@ const EmptyState = () => (
     </span>
     <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
       Peça um gráfico, indicador ou tabela ao assistente. A visualização aparece no chat: clique em
-      &quot;Salvar visualização&quot; para guardá-la aqui.
+      &quot;Salvar no relatório&quot; para guardá-la aqui.
     </p>
     <p className="text-xs text-muted-foreground/70">
       Depois você (ou o assistente) pode editar, e levar tudo para um dashboard.

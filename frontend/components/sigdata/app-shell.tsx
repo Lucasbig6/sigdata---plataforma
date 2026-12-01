@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { GripVertical, PanelRight, PanelRightOpen } from "lucide-react";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
@@ -68,31 +68,18 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
     panelCollapsed,
     panelMobileOpen,
     togglePanelCollapsed,
-    setPanelCollapsed,
     setPanelMobileOpen,
     hydrate,
   } = useSigdata();
   const wide = useIsWide();
   const notebookId = useSearchParams().get("notebook");
   const savedCount = usePanelStore((state) => (notebookId ? (state.widgetsByNotebook[notebookId]?.length ?? 0) : 0));
-  const panelLoaded = usePanelStore((state) => (notebookId ? Boolean(state.loaded[notebookId]) : false));
   const loadPanel = usePanelStore((state) => state.load);
-  const previousCount = useRef<number | null>(null);
 
   // carrega as visualizações salvas mesmo com o Estúdio recolhido (contador do botão)
   useEffect(() => {
     if (notebookId) void loadPanel(notebookId);
   }, [loadPanel, notebookId]);
-
-  // o Estúdio começa recolhido; abre sozinho quando a primeira visualização é salva
-  useEffect(() => {
-    if (!panelLoaded) {
-      previousCount.current = null;
-      return;
-    }
-    if (previousCount.current === 0 && savedCount > 0) setPanelCollapsed(false);
-    previousCount.current = savedCount;
-  }, [panelLoaded, savedCount, setPanelCollapsed]);
 
   useEffect(() => {
     hydrate();

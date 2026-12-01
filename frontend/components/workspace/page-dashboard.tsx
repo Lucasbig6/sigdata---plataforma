@@ -5,12 +5,16 @@ import { useState } from "react";
 import { BLOCK_TYPE_LABELS, DASHBOARD_WIDTHS, type DashboardWidth, type NotebookBlock } from "@shared/domain/cells";
 import { Button } from "@/components/ui/button";
 import { useCellsStore } from "@/lib/cells/store";
+import { usePanelStore, type PanelWidget } from "@/lib/panel/store";
 import { cn } from "@/lib/utils";
 import { OutputTable } from "./notebook/cell-output";
+import { ReportCard } from "./report-card";
 import { useProjectBlocks } from "./notebook/cell-slots";
 import { InputControl } from "./notebook/input-block";
 import { MarkdownView } from "./notebook/text-block";
 import { VizView } from "./notebook/viz-block";
+
+const NO_CARDS: PanelWidget[] = [];
 
 const SPAN: Record<DashboardWidth, string> = {
   3: "md:col-span-6 xl:col-span-3",
@@ -51,6 +55,7 @@ export const PageDashboard = ({ onOpenNotebook }: { onOpenNotebook: () => void }
   const runningMap = useCellsStore((state) => state.running);
   const [dragId, setDragId] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const savedCards = usePanelStore((state) => (projectId ? state.widgetsByNotebook[projectId] : undefined)) ?? NO_CARDS;
 
   const tiles = blocks
     .filter((block) => block.layout?.visible)
@@ -77,19 +82,21 @@ export const PageDashboard = ({ onOpenNotebook }: { onOpenNotebook: () => void }
     }
   };
 
-  if (tiles.length === 0) {
+  const cards = [...savedCards].sort((a, b) => a.z - b.z);
+
+  if (tiles.length === 0 && cards.length === 0) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
         <span className="grid size-11 place-items-center rounded-full bg-muted text-muted-foreground">
           <LayoutDashboard className="size-5" aria-hidden />
         </span>
-        <p className="text-sm font-medium text-foreground">Nenhum bloco no dashboard</p>
+        <p className="text-sm font-medium text-foreground">O relatório ainda está vazio</p>
         <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
-          No modo Notebook, clique no ícone de dashboard de um bloco (SQL, visualização, filtro ou texto) para
-          mostrá-lo aqui.
+          Faça uma pergunta e clique em &quot;Salvar no relatório&quot; no cartão da resposta. Os blocos do notebook
+          marcados com o ícone de dashboard também aparecem aqui.
         </p>
         <Button size="sm" variant="outline" onClick={onOpenNotebook}>
-          Voltar ao notebook
+          Fazer uma pergunta
         </Button>
       </div>
     );
@@ -104,6 +111,18 @@ export const PageDashboard = ({ onOpenNotebook }: { onOpenNotebook: () => void }
             Atualizar dados
           </Button>
         </div>
+        {cards.length > 0 && projectId ? (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+            {cards.map((widget) => (
+              <div
+                key={widget.id}
+                className={widget.kind === "kpi" || widget.kind === "tabela" ? "md:col-span-12" : "md:col-span-6"}
+              >
+                <ReportCard notebookId={projectId} widget={widget} />
+              </div>
+            ))}
+          </div>
+        ) : null}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
           {tiles.map((block) => {
             const layout = block.layout!;

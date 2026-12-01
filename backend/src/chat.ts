@@ -45,7 +45,7 @@ export const buildSystemPrompt = (source: SourceRow | null, notebookCells = "") 
     "   Escolha o mais adequado (evolução → linha/area; ranking → barras_h; composição → pizza/rosca; etapas → funil;",
     "   um valor contra meta → medidor; relação entre medidas → dispersao). Para várias séries use ys (colunas numéricas",
     "   extras) ou splitBy (coluna que vira uma série cada), e calor usa x × splitBy.",
-    "   A visualização aparece desenhada no próprio chat com o botão 'Salvar visualização' (o usuário decide salvar).",
+    "   A visualização aparece desenhada no próprio chat com o botão 'Salvar no relatório' (o usuário decide salvar).",
     "   Só passe salvar=true se o usuário pedir para salvar/fixar. Não repita a visualização em texto nem em tabela markdown.",
     "3b. As visualizações salvas ficam no painel lateral. Para ajustar uma já salva (título, tipo, colunas, dados)",
     "   chame listar_visualizacoes e depois editar_visualizacao com o id; para apagar use remover_visualizacao",
