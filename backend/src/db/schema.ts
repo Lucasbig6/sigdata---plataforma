@@ -32,6 +32,7 @@ import type {
   SourceTable,
 } from "@shared/domain/sources";
 import type { Role } from "@shared/domain/roles";
+import type { BlockConfig, BlockType, DashboardLayout } from "@shared/domain/cells";
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 const updatedAt = () =>
@@ -204,7 +205,7 @@ export const results = pgTable(
   (table) => [index("results_project_idx").on(table.projectId, table.createdAt)],
 );
 
-/** Células SQL do notebook (intercaladas com as mensagens do chat). */
+/** Blocos do notebook (SQL, texto, visualização, filtro), intercalados com as mensagens do chat. */
 export const notebookCells = pgTable(
   "notebook_cells",
   {
@@ -212,12 +213,20 @@ export const notebookCells = pgTable(
     projectId: text("project_id")
       .notNull()
       .references(() => projects.id, { onDelete: "cascade" }),
+    type: text("type").$type<BlockType>().notNull().default("sql"),
+    /** Nome de variável do bloco (tabela para SQL, {{valor}} para filtro); único no projeto. */
+    name: text("name").notNull().default(""),
+    config: jsonb("config").$type<BlockConfig>().notNull().default(sql`'{}'::jsonb`),
+    /** Posição no modo dashboard da página (null = fora do dashboard). */
+    layout: jsonb("layout").$type<DashboardLayout>(),
     afterMessageId: text("after_message_id"),
     position: integer("position").notNull().default(0),
     title: text("title").notNull().default(""),
     sql: text("sql").notNull().default(""),
     sourceId: text("source_id").references(() => dataSources.id, { onDelete: "set null" }),
     resultId: text("result_id").references(() => results.id, { onDelete: "set null" }),
+    /** SQL como o usuário escreveu na última execução (o resultado guarda o SQL já montado). */
+    ranSql: text("ran_sql"),
     runNumber: integer("run_number"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
@@ -292,4 +301,23 @@ export const dashboardVersions = pgTable(
     createdAt: createdAt(),
   },
   (table) => [index("dashboard_versions_idx").on(table.dashboardId, table.createdAt)],
+);
+
+/**
+ * Trilha de auditoria (LGPD): quem consultou o quê e o que foi enviado ao provedor de IA.
+ * Sem chave estrangeira de propósito: o registro sobrevive à remoção da conta ou do projeto.
+ */
+export const auditLog = pgTable(
+  "audit_log",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    /** consulta = SQL executado numa fonte; envio_ia = dados enviados ao modelo. */
+    action: text("action").$type<"consulta" | "envio_ia">().notNull(),
+    projectId: text("project_id"),
+    sourceId: text("source_id"),
+    detail: jsonb("detail").$type<Record<string, unknown>>().notNull().default({}),
+    createdAt: createdAt(),
+  },
+  (table) => [index("audit_log_created_idx").on(table.createdAt), index("audit_log_user_idx").on(table.userId, table.createdAt)],
 );
