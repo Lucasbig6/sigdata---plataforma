@@ -88,6 +88,8 @@ export type AnalyticResult = {
   rowCount: number;
   truncated: boolean;
   durationMs: number;
+  /** Colunas com dado pessoal: o valor delas nunca é enviado ao provedor de IA. */
+  protectedColumns: string[];
   createdAt: string;
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookmarkPlus, Check, ChevronDown, Loader2 } from "lucide-react";
+import { BookmarkPlus, Check, Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { JSONSchema7 } from "ai";
@@ -17,6 +17,9 @@ import { WIDGET_CHART_TYPE, WIDGET_KINDS, isChartKind } from "@shared/panel";
 import { WIDGET_ICON } from "./widget-icons";
 import { WidgetView } from "./widget-view";
 import { checkResultFor, fetchResult, widgetDataFromResult } from "@/lib/results/client";
+import type { AnalyticResult } from "@/lib/domain/sources";
+import { useSigdata } from "@/lib/sigdata-store";
+import { ResultProvenance } from "./result-provenance";
 
 export type CreateVisualizationArgs = {
   kind: WidgetKind;
@@ -183,9 +186,8 @@ const CreateVisualizationUI = (
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<WidgetData | null>(null);
-  // o SQL fica visível por padrão: quem lê o número precisa ver de onde ele veio
-  const [showQuery, setShowQuery] = useState(true);
-  const [queryInfo, setQueryInfo] = useState<{ sql: string; rows: number; ms: number; at: string } | null>(null);
+  const [queryResult, setQueryResult] = useState<AnalyticResult | null>(null);
+  const setPanelCollapsed = useSigdata((state) => state.setPanelCollapsed);
 
   const kind: WidgetKind = isWidgetKind(args?.kind) ? args.kind : "linha";
   const Icon = WIDGET_ICON[kind];
@@ -212,7 +214,7 @@ const CreateVisualizationUI = (
     if (!ready || !resultId) return;
     let cancelled = false;
     fetchResult(resultId)
-      .then((res) => !cancelled && setQueryInfo({ sql: res.sql, rows: res.rowCount, ms: res.durationMs, at: res.createdAt }))
+      .then((res) => !cancelled && setQueryResult(res))
       .catch(() => undefined);
     return () => {
       cancelled = true;
@@ -276,9 +278,18 @@ const CreateVisualizationUI = (
               Processando
             </span>
           ) : isSaved ? (
-            <span className="inline-flex items-center gap-1 text-[11px] text-primary">
-              <Check className="size-3" aria-hidden />
-              Salva
+            <span className="inline-flex items-center gap-2 text-[11px] text-primary">
+              <span className="inline-flex items-center gap-1">
+                <Check className="size-3" aria-hidden />
+                Salva
+              </span>
+              <button
+                type="button"
+                onClick={() => setPanelCollapsed(false)}
+                className="font-medium underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                Ver no Estúdio
+              </button>
             </span>
           ) : failed ? (
             <span className="text-[11px] text-destructive">Falha</span>
@@ -311,26 +322,9 @@ const CreateVisualizationUI = (
         </p>
       ) : null}
 
-      {queryInfo ? (
+      {queryResult ? (
         <div className="mt-2">
-          <button
-            type="button"
-            onClick={() => setShowQuery((value) => !value)}
-            aria-expanded={showQuery}
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ChevronDown className={cn("size-3 transition-transform", showQuery && "rotate-180")} aria-hidden />
-            {showQuery ? "Ocultar consulta" : "Ver consulta"}
-            <span className="font-normal">
-              · {queryInfo.rows.toLocaleString("pt-BR")} linha(s) · {queryInfo.ms} ms · executada em{" "}
-              {new Date(queryInfo.at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
-            </span>
-          </button>
-          {showQuery ? (
-            <pre className="mt-1.5 max-h-40 overflow-auto rounded-lg bg-muted/50 p-2.5 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-foreground">
-              {queryInfo.sql}
-            </pre>
-          ) : null}
+          <ResultProvenance result={queryResult} />
         </div>
       ) : null}
     </div>

@@ -15,6 +15,7 @@ import { MUNICIPIOS, SERIE_TEMPORAL } from "@shared/demo-data";
 import { decryptJson, encryptJson } from "../crypto";
 import { db, schema } from "../db";
 import { HttpError, notFound } from "../http";
+import { isSensitiveColumn } from "../privacy";
 import { ingestCsv, ingestRows, ingestXlsx, queryDuck, removeDuckFiles, sourceDir } from "./duck";
 import { introspectPg, profilePgTable, queryPg } from "./pg";
 import { assertReadOnlySql, quoteQualified, toTableName } from "./sql";
@@ -216,6 +217,7 @@ export const toAnalyticResult = (row: typeof schema.results.$inferSelect): Analy
   rowCount: row.rowCount,
   truncated: row.truncated,
   durationMs: row.durationMs,
+  protectedColumns: row.columns.map((column) => column.name).filter(isSensitiveColumn),
   createdAt: row.createdAt.toISOString(),
 });
 
