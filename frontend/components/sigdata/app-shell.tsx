@@ -12,6 +12,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
 import { WorkPanel } from "./work-panel";
 import { WorkspaceTitle } from "./workspace-title";
+import { PageModeToggle } from "@/components/workspace/page-mode";
 
 const PANEL_BREAKPOINT = "(min-width: 1024px)";
 
@@ -116,6 +117,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <WorkspaceTitle fallback={SECTION_TITLES[section]} />
           </div>
+          {section === "conversa" ? <PageModeToggle /> : null}
           <Button
             variant="outline"
             size="sm"

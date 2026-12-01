@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo } from "react";
 import { useCan } from "@/lib/auth-client";
+import { useCellsStore } from "@/lib/cells/store";
 import { DATASET_KIND_LABELS, useDatasetsStore } from "@/lib/datasets/store";
 import { isWorkspaceSource } from "@/lib/domain/sources";
 import { useNotebooksStore } from "@/lib/notebooks/store";
@@ -99,6 +100,8 @@ export const WelcomeScreen = () => {
   const sourceId = useNotebooksStore(
     (state) => state.notebooks.find((notebook) => notebook.id === notebookId)?.sourceId ?? null,
   );
+  // com blocos no notebook a tela de boas-vindas encolhe: sobra só o contexto do dataset
+  const hasBlocks = useCellsStore((state) => (state.cellsByProject[notebookId ?? ""]?.length ?? 0) > 0);
   const hydrateDatasets = useDatasetsStore((state) => state.hydrate);
   const datasets = useDatasetsStore((state) => state.datasets);
   const source = datasets.find((dataset) => dataset.id === sourceId && isWorkspaceSource(dataset)) ?? null;
@@ -110,17 +113,22 @@ export const WelcomeScreen = () => {
   const prompts = useMemo(() => (source ? suggestQuestions(source.tables) : []), [source]);
 
   return (
-    <div className="flex w-full flex-col items-center gap-6 px-2 py-10 text-center sm:py-16">
-      <Logo className="h-14 w-auto sm:h-16" />
+    <div
+      className={cn(
+        "flex w-full flex-col items-center gap-6 px-2 text-center",
+        hasBlocks ? "py-4" : "py-10 sm:py-16",
+      )}
+    >
+      {hasBlocks ? null : <Logo className="h-14 w-auto sm:h-16" />}
 
-      <div className="flex max-w-2xl flex-col gap-3">
+      <div className={cn("max-w-2xl flex-col gap-3", hasBlocks ? "hidden" : "flex")}>
         <h1 className="text-3xl font-medium tracking-tight text-balance text-foreground sm:text-4xl">
           Um notebook para analisar seus dados.
         </h1>
         <p className="text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
           {source
-            ? "Pergunte ao agente ou escreva SQL: cada pergunta e cada consulta vira uma célula com o resultado."
-            : "Escolha um dataset e combine o agente de IA com células SQL, como num notebook."}
+            ? "Pergunte ao agente ou monte blocos de SQL, filtros e gráficos: a mesma página vira notebook e dashboard."
+            : "Escolha um dataset e combine o agente de IA com blocos de SQL, filtros e gráficos."}
         </p>
       </div>
 
@@ -136,22 +144,22 @@ export const WelcomeScreen = () => {
         </div>
       ) : null}
 
-      {source && prompts.length > 0 ? <SuggestedPrompts prompts={prompts} /> : null}
+      {source && !hasBlocks && prompts.length > 0 ? <SuggestedPrompts prompts={prompts} /> : null}
       {!source ? <PickSource notebookId={notebookId} /> : null}
 
-      {source ? (
+      {source && !hasBlocks ? (
         <ul className="grid w-full max-w-xl gap-2 text-start text-xs text-muted-foreground sm:grid-cols-3">
           <li className="rounded-lg border border-border/70 px-3 py-2">
             <span className="mb-0.5 block font-medium text-foreground">✦ Agente</span>
             Pergunte em português; ele consulta e explica.
           </li>
           <li className="rounded-lg border border-border/70 px-3 py-2">
-            <span className="mb-0.5 block font-mono font-medium text-foreground">SQL</span>
-            Use “+ SQL” e Ctrl+Enter para executar.
+            <span className="mb-0.5 block font-medium text-foreground">+ Bloco</span>
+            SQL, filtros, gráficos e texto. Ctrl+Enter executa.
           </li>
           <li className="rounded-lg border border-border/70 px-3 py-2">
-            <span className="mb-0.5 block font-medium text-foreground">Estúdio</span>
-            Salve tabelas e gráficos e monte dashboards.
+            <span className="mb-0.5 block font-medium text-foreground">Dashboard</span>
+            Mostre blocos no dashboard da página e use os filtros.
           </li>
         </ul>
       ) : null}

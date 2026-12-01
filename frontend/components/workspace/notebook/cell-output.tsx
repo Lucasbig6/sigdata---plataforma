@@ -21,7 +21,7 @@ const nf = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
 const cellText = (value: unknown) =>
   value == null ? null : typeof value === "number" ? nf.format(value) : typeof value === "object" ? JSON.stringify(value) : String(value);
 
-const OutputTable = ({ result }: { result: AnalyticResult }) => {
+export const OutputTable = ({ result }: { result: AnalyticResult }) => {
   const rows = result.rows.slice(0, MAX_TABLE_ROWS);
   return (
     <div className="max-h-80 overflow-auto rounded-lg border border-border/70">

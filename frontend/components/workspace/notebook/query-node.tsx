@@ -17,7 +17,7 @@ type QueryOutput =
 
 /**
  * Consulta que o agente rodou (ferramenta consultar_dados), mostrada como um nó
- * SQL do notebook: código, saída e "Abrir como célula" para editar e reexecutar
+ * SQL do notebook: código, saída e "Abrir como bloco" para editar e reexecutar
  * sem reescrever o histórico da conversa.
  */
 const QueryNode = ({ args, result, status }: ToolCallMessagePartProps<QueryArgs, QueryOutput>) => {
@@ -87,11 +87,11 @@ const QueryNode = ({ args, result, status }: ToolCallMessagePartProps<QueryArgs,
             type="button"
             onClick={openAsCell}
             disabled={copying || !projectId}
-            title="Cria uma célula SQL com esta consulta logo abaixo da resposta"
+            title="Cria um bloco SQL com esta consulta logo abaixo da resposta"
             className="flex h-6 shrink-0 items-center gap-1 rounded-md px-2 text-[11px] text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-60"
           >
             {copying ? <Loader2 className="size-3 animate-spin" aria-hidden /> : <SquarePen className="size-3" aria-hidden />}
-            Abrir como célula
+            Abrir como bloco
           </button>
         ) : null}
       </div>

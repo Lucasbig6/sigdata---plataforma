@@ -133,7 +133,7 @@ function FontesDeDadosContent() {
           <div className="ml-auto flex items-center gap-2">
             <Link
               href="/fontes-de-dados/editor"
-              className="flex h-9 items-center gap-1.5 rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
               <Code2 className="size-4" aria-hidden />
               Editor SQL
@@ -159,7 +159,7 @@ function FontesDeDadosContent() {
               <button
                 type="button"
                 onClick={() => setNewOpen(true)}
-                className="flex h-9 items-center gap-1.5 rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
               >
                 <Plus className="size-4" aria-hidden />
                 Nova fonte de dados
@@ -198,7 +198,7 @@ function FontesDeDadosContent() {
               </p>
               <Link
                 href="/fontes-de-dados/editor"
-                className="flex h-9 items-center gap-1.5 rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
               >
                 <Plus className="size-4" aria-hidden />
                 Novo dataset

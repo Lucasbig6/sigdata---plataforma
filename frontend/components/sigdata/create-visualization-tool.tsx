@@ -183,8 +183,9 @@ const CreateVisualizationUI = (
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<WidgetData | null>(null);
-  const [showQuery, setShowQuery] = useState(false);
-  const [queryInfo, setQueryInfo] = useState<{ sql: string; rows: number; ms: number } | null>(null);
+  // o SQL fica visível por padrão: quem lê o número precisa ver de onde ele veio
+  const [showQuery, setShowQuery] = useState(true);
+  const [queryInfo, setQueryInfo] = useState<{ sql: string; rows: number; ms: number; at: string } | null>(null);
 
   const kind: WidgetKind = isWidgetKind(args?.kind) ? args.kind : "linha";
   const Icon = WIDGET_ICON[kind];
@@ -211,7 +212,7 @@ const CreateVisualizationUI = (
     if (!ready || !resultId) return;
     let cancelled = false;
     fetchResult(resultId)
-      .then((res) => !cancelled && setQueryInfo({ sql: res.sql, rows: res.rowCount, ms: res.durationMs }))
+      .then((res) => !cancelled && setQueryInfo({ sql: res.sql, rows: res.rowCount, ms: res.durationMs, at: res.createdAt }))
       .catch(() => undefined);
     return () => {
       cancelled = true;
@@ -321,7 +322,8 @@ const CreateVisualizationUI = (
             <ChevronDown className={cn("size-3 transition-transform", showQuery && "rotate-180")} aria-hidden />
             {showQuery ? "Ocultar consulta" : "Ver consulta"}
             <span className="font-normal">
-              · {queryInfo.rows.toLocaleString("pt-BR")} linha(s) · {queryInfo.ms} ms
+              · {queryInfo.rows.toLocaleString("pt-BR")} linha(s) · {queryInfo.ms} ms · executada em{" "}
+              {new Date(queryInfo.at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
             </span>
           </button>
           {showQuery ? (

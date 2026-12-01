@@ -11,8 +11,10 @@ import { AppShell } from "@/components/sigdata/app-shell";
 import { VisualizationTools } from "@/components/sigdata/create-visualization-tool";
 import { PanelTools } from "@/components/sigdata/panel-tools";
 import { WelcomeScreen } from "@/components/sigdata/welcome-screen";
-import { CellsAfterMessage, ComposerSqlButton, OrphanCells } from "@/components/workspace/notebook/cell-slots";
+import { CellsAfterMessage, ComposerBlockButton, OrphanCells } from "@/components/workspace/notebook/cell-slots";
 import { QueryNodeTool } from "@/components/workspace/notebook/query-node";
+import { PageDashboard } from "@/components/workspace/page-dashboard";
+import { usePageMode } from "@/components/workspace/page-mode";
 import { Button } from "@/components/ui/button";
 import { useChatStore } from "@/lib/chat/store";
 import { DEFAULT_NOTEBOOK_TITLE, useNotebooksStore } from "@/lib/notebooks/store";
@@ -78,7 +80,7 @@ const AssistantRuntimeInner = ({
       <PanelTools />
       <NotebookTitleBinder notebookId={notebookId} />
       <AppShell>
-        <Thread components={NOTEBOOK_COMPONENTS} />
+        <PageContent />
       </AppShell>
     </AssistantRuntimeProvider>
   );
@@ -86,12 +88,22 @@ const AssistantRuntimeInner = ({
 
 const EMPTY_MESSAGES: UIMessage[] = [];
 
+/** A mesma página em dois modos: notebook (blocos + agente) ou dashboard (grade). */
+const PageContent = () => {
+  const { mode, setMode } = usePageMode();
+  return mode === "dashboard" ? (
+    <PageDashboard onOpenNotebook={() => setMode("notebook")} />
+  ) : (
+    <Thread components={NOTEBOOK_COMPONENTS} />
+  );
+};
+
 /** O chat vira notebook: células SQL entre as mensagens e "+ SQL" no rodapé. */
 const NOTEBOOK_COMPONENTS = {
   Welcome: WelcomeScreen,
   MessageAppendix: CellsAfterMessage,
   ThreadAppendix: OrphanCells,
-  ComposerExtra: ComposerSqlButton,
+  ComposerExtra: ComposerBlockButton,
 };
 
 /** Follow-ups oferecidos após cada resposta, conforme o projeto tem (ou não) fonte. */

@@ -83,6 +83,8 @@
   --color-card: var(--card);
   --color-panel: var(--panel);
   --color-panel-border: var(--panel-border);
+  --color-brand-hero: var(--brand-hero);
+  --color-brand-hero-foreground: var(--brand-hero-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -144,6 +146,10 @@
   --logo-rule: #003567;
   --logo-badge: #003567;
 
+  /* Painel de marca (tela de login) — navy da marca nos dois temas */
+  --brand-hero: oklch(0.329 0.101 253);
+  --brand-hero-foreground: oklch(0.985 0.005 245);
+
   /* Editor de dashboards */
   --canvas-viewport: oklch(0.945 0.008 250);
   --canvas-viewport-dot: oklch(0.35 0.05 250 / 16%);
@@ -200,6 +206,10 @@
   --logo-ink: oklch(0.66 0.01 250);
   --logo-rule: oklch(0.62 0.03 250);
   --logo-badge: #0a4c86;
+
+  /* Painel de marca (tela de login) */
+  --brand-hero: oklch(0.27 0.075 253);
+  --brand-hero-foreground: oklch(0.96 0.005 250);
 
   /* Editor de dashboards */
   --canvas-viewport: oklch(0.14 0.011 250);
