@@ -10,16 +10,12 @@ import {
   type UIMessage,
 } from "ai";
 import { Hono } from "hono";
-import { aiModel } from "../ai";
+import { aiMaxOutputTokens, aiModel } from "../ai";
 import { describeCellsForPrompt } from "../cells";
 import { buildSystemPrompt, loadActiveSource, persistConversation, serverTools } from "../chat";
 import { sanitizeMessages } from "../extract-file";
 import { errorResponse, HttpError, requireUser } from "../http";
 import { getProject } from "../projects";
-
-// Limite de saída por minuto (OTPM) da Groq neste plano é 1000 tokens;
-// sem max_tokens a API estima a saída e rejeita a requisição ("Request too large").
-const MAX_OUTPUT_TOKENS = Number(process.env.GROQ_MAX_OUTPUT_TOKENS) || 900;
 
 // consulta → (correção) → visualização/edição → resposta
 const MAX_STEPS = 8;
@@ -65,14 +61,14 @@ chatRoutes.post("/", async (c) => {
 
     const result = streamText({
       abortSignal: req.signal,
-      model: aiModel(),
+      model: await aiModel(),
       messages: await convertToModelMessages(safeMessages, { tools: aiTools }),
       system: [buildSystemPrompt(source, source ? await describeCellsForPrompt(project.id) : ""), system]
         .filter(Boolean)
         .join("\n\n"),
       tools: aiTools,
       stopWhen: isStepCount(MAX_STEPS),
-      maxOutputTokens: MAX_OUTPUT_TOKENS,
+      maxOutputTokens: aiMaxOutputTokens(),
       maxRetries: 1,
     });
 

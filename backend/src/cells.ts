@@ -281,7 +281,7 @@ export const aiForCell = async (
       ? `Corrija o SQL abaixo. Erro ao executar:\n${input.error || "(sem mensagem)"}\n\nSQL:\n${cell.sql}`
       : `${cell.sql.trim() ? `SQL atual:\n${cell.sql}\n\n` : ""}Pedido: ${input.instruction}`;
 
-  const { text } = await generateText({ model: aiModel(), system, prompt, maxOutputTokens: 700, maxRetries: 1 });
+  const { text } = await generateText({ model: await aiModel(), system, prompt, maxOutputTokens: 700, maxRetries: 1 });
   const sql = extractSql(text);
   if (!sql) throw new HttpError(502, "A IA não devolveu um SQL. Tente reformular o pedido.");
   return { sql };

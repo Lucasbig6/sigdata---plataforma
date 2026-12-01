@@ -152,9 +152,13 @@ Better Auth); o frontend só esconde o que o perfil não usa. Os perfis ficam em
 | `TRUSTED_ORIGINS` | Não | Origens extras aceitas, separadas por vírgula |
 | `SIGDATA_ENCRYPTION_KEY` | Sim | Chave AES-256-GCM para credenciais externas |
 | `SIGDATA_STORAGE_DIR` | Não | Pasta de arquivos e bancos DuckDB (padrão: `./storage`) |
-| `GROQ_API_KEY` | Sim | Chave da API Groq |
+| `AI_PROVIDER` | Não | `groq` (padrão) ou `anthropic` (Claude) |
+| `GROQ_API_KEY` | Se `groq` | Chave da API Groq |
 | `GROQ_MODEL` | Não | Modelo Groq (padrão documentado no `.env.example`) |
-| `GROQ_MAX_OUTPUT_TOKENS` | Não | Limite de tokens de saída |
+| `GROQ_MAX_OUTPUT_TOKENS` | Não | Limite de tokens de saída na Groq |
+| `ANTHROPIC_API_KEY` | Se `anthropic` | Chave da API do Claude |
+| `ANTHROPIC_MODEL` | Não | Modelo do Claude (padrão: `claude-haiku-5-5`) |
+| `AI_MAX_OUTPUT_TOKENS` | Não | Limite de tokens de saída do chat, para qualquer provedor |
 
 #### Frontend (`frontend/.env.local`)
 
