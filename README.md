@@ -35,6 +35,7 @@ Navegador ──► Next.js (3000) ──► Hono API (4000) ──► Postgres 
   tratados no editor SQL. Workspace e painéis usam só os **datasets** preparados pelo analista;
   cada projeto escolhe o seu dataset ativo.
 - **Perfis de acesso** (usuário, analista, administrador) e área de administração de contas.
+- **Notebook de dados** no workspace: agente de IA + blocos SQL (encadeáveis pelo nome), Markdown, visualização sem código e filtros `{{variavel}}` que reexecutam o que depende deles; IA por bloco (editar/corrigir); a mesma página vira dashboard.
 - **Visualizações salvas**: gráficos, KPIs, tabelas e indicadores gerados no chat.
 - **Editor de dashboards**: canvas livre, páginas, filtros, zoom, camadas e compartilhamento.
 - **Dashboards públicos** via link, com renderização protegida por token.
@@ -204,6 +205,15 @@ npm run db:studio    # abre o Drizzle Studio
 | Testes automatizados | `backend/test/`, `frontend/test/` |
 | Chat: prompt, ferramenta `consultar_dados`, salvamento da conversa | `backend/src/chat.ts`, `backend/src/routes/chat.ts` |
 | Tipos usados nos dois lados | `shared/` (alias `@shared/*`) |
+
+## Privacidade e auditoria (LGPD)
+
+- Colunas que parecem identificar pessoas (CPF, CNS, nome, paciente, logradouro, telefone, nascimento…)
+  têm o **valor trocado por `[protegido]`** na amostra enviada ao modelo de IA; a tela do usuário
+  não muda. Acrescente colunas com `SIGDATA_SENSITIVE_COLUMNS` (`backend/src/privacy.ts`).
+- Toda consulta executada e todo envio de amostra à IA (com as colunas protegidas) entram na
+  tabela `audit_log`; o admin lê em `GET /api/admin/auditoria`.
+- O provedor de IA fica isolado em `backend/src/ai.ts` (`AI_PROVIDER`).
 
 ## Segurança das consultas
 

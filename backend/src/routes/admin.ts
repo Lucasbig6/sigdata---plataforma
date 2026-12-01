@@ -1,4 +1,4 @@
-import { count, eq, isNotNull, sql } from "drizzle-orm";
+import { count, desc, eq, isNotNull, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AdminOverview } from "@shared/domain/admin";
 import { ROLES, type Role } from "@shared/domain/roles";
@@ -41,5 +41,29 @@ adminRoutes.get(
       dashboards: dashboards.total,
       sharedDashboards: shared.total,
     };
+  }, { role: "admin" }),
+);
+
+/** Trilha de auditoria: consultas executadas e dados enviados ao provedor de IA (mais recentes primeiro). */
+adminRoutes.get(
+  "/auditoria",
+  handle(async ({ c }) => {
+    const limit = Math.min(Math.max(Number(c.req.query("limit")) || 100, 1), 500);
+    const rows = await db
+      .select({
+        id: schema.auditLog.id,
+        action: schema.auditLog.action,
+        userId: schema.auditLog.userId,
+        userEmail: schema.user.email,
+        projectId: schema.auditLog.projectId,
+        sourceId: schema.auditLog.sourceId,
+        detail: schema.auditLog.detail,
+        createdAt: schema.auditLog.createdAt,
+      })
+      .from(schema.auditLog)
+      .leftJoin(schema.user, eq(schema.user.id, schema.auditLog.userId))
+      .orderBy(desc(schema.auditLog.createdAt))
+      .limit(limit);
+    return rows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() }));
   }, { role: "admin" }),
 );

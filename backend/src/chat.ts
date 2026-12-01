@@ -2,8 +2,11 @@ import { tool, type UIMessage } from "ai";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { isWorkspaceSource, type SourceTable } from "@shared/domain/sources";
+import { aiProviderName } from "./ai";
+import { audit } from "./audit";
 import { db, schema } from "./db";
 import { HttpError } from "./http";
+import { redactForModel } from "./privacy";
 import { getSourceRow, runQuery } from "./sources/service";
 
 type SourceRow = typeof schema.dataSources.$inferSelect;
@@ -49,6 +52,8 @@ export const buildSystemPrompt = (source: SourceRow | null, notebookCells = "") 
     "   (só se o usuário pedir). Para mudar os dados, faça nova consulta e passe o novo resultId.",
     "4. Se a consulta falhar, leia o erro, corrija o SQL e tente de novo (no máximo 2 vezes).",
     "5. Depois dos resultados, explique em poucas frases o que os dados mostram.",
+    "6. Valores de colunas com dados pessoais aparecem como [protegido] na amostra. Isso é proposital:",
+    "   não tente recuperá-los nem pedir identificação de pessoas; trabalhe com agregações.",
   ];
   if (!source) {
     return [
@@ -101,12 +106,28 @@ export const serverTools = (ctx: { userId: string; projectId: string; source: So
           sql,
           title: titulo,
         });
+        const sample = redactForModel(result.columns, result.rows.slice(0, SAMPLE_ROWS_FOR_MODEL));
+        await audit({
+          userId: ctx.userId,
+          action: "envio_ia",
+          projectId: ctx.projectId,
+          sourceId: ctx.source.id,
+          detail: {
+            provedor: aiProviderName(),
+            resultId: result.id,
+            linhasEnviadas: sample.rows.length,
+            colunasProtegidas: sample.protectedColumns,
+          },
+        });
         return {
           resultId: result.id,
           colunas: result.columns.map((column) => ({ nome: column.name, tipo: column.kind })),
           totalLinhas: result.rowCount,
           truncado: result.truncated,
-          amostra: result.rows.slice(0, SAMPLE_ROWS_FOR_MODEL),
+          amostra: sample.rows,
+          ...(sample.protectedColumns.length > 0
+            ? { aviso: `Colunas com dados pessoais foram ocultadas da amostra: ${sample.protectedColumns.join(", ")}.` }
+            : {}),
         };
       } catch (error) {
         if (error instanceof HttpError) return { erro: error.message };

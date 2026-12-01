@@ -1,3 +1,4 @@
+import { audit } from "../audit";
 import { invalidateSourceCache } from "../query-cache";
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -330,6 +331,13 @@ export const runQuery = async (
       durationMs: out.durationMs,
     })
     .returning();
+  await audit({
+    userId,
+    action: "consulta",
+    projectId: input.projectId,
+    sourceId: row.id,
+    detail: { resultId: saved.id, sql, linhas: out.rows.length },
+  });
   return toAnalyticResult(saved);
 };
 
